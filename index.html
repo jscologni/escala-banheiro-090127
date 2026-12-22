@@ -20,9 +20,11 @@
   <style>
     :root {
       --bg: #F3EFE6;
+      --band-alt: #EAE4D6;
       --surface: #EAE4D6;
       --surface-raised: #FAF8F3;
       --rule: #D5CCB9;
+      --rule-band: #B9B2A2;
       --rule-strong: #142844;
       --ink: #142844;
       --muted: #4C586A;
@@ -31,8 +33,8 @@
       --accent-ink: #F3EFE6;
       --accent-tint: #E2E6EC;
       --gold: #B8904A;
-      --peak-bg: #EFE5CE;
-      --peak-rule: #DCC696;
+      --peak-bg: #EFE2C2;
+      --peak-rule: #C8AD73;
       --peak-ink: #7C5D24;
       --ok-ink: #1D6342;
       --ok-tint: #E1EFE8;
@@ -49,9 +51,11 @@
     @media (prefers-color-scheme: dark) {
       :root {
         --bg: #142844;
+        --band-alt: #183051;
         --surface: #1B3354;
         --surface-raised: #102038;
         --rule: #2A4366;
+        --rule-band: #435D82;
         --rule-strong: #F3EFE6;
         --ink: #F3EFE6;
         --muted: #B6BECB;
@@ -60,8 +64,8 @@
         --accent-ink: #142844;
         --accent-tint: rgba(184, 144, 74, 0.16);
         --gold: #B8904A;
-        --peak-bg: rgba(184, 144, 74, 0.14);
-        --peak-rule: rgba(184, 144, 74, 0.36);
+        --peak-bg: rgba(184, 144, 74, 0.17);
+        --peak-rule: rgba(184, 144, 74, 0.5);
         --peak-ink: #E2BE79;
         --ok-ink: #7CD1A4;
         --ok-tint: rgba(124, 209, 164, 0.14);
@@ -243,19 +247,22 @@
 
     .band {
       display: grid;
-      grid-template-columns: 98px minmax(0, 1fr);
-      gap: 14px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--rule);
-      align-items: start;
+      grid-template-columns: 102px minmax(0, 1fr);
+      gap: 0;
+      margin-left: -20px;
+      margin-right: -20px;
+      padding: 20px 20px;
+      border-bottom: 2px solid var(--rule-band);
+      align-items: center;
+      background: var(--bg);
+    }
+
+    .band:nth-child(even):not(.peak) {
+      background: var(--band-alt);
     }
 
     .band.peak {
       background: var(--peak-bg);
-      margin-left: -20px;
-      margin-right: -20px;
-      padding-left: 20px;
-      padding-right: 20px;
       border-bottom-color: var(--peak-rule);
     }
 
@@ -263,19 +270,25 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      padding-top: 9px;
+      padding-right: 12px;
+      border-right: 1px solid var(--rule);
+    }
+
+    .band.peak .band-time {
+      border-right-color: var(--peak-rule);
     }
 
     .time-start {
       font-family: var(--font-mono);
-      font-size: 15px;
-      font-weight: 600;
+      font-size: 16px;
+      font-weight: 700;
       line-height: 1.15;
       color: var(--ink);
     }
     .time-end {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 13px;
+      font-weight: 500;
       color: var(--muted);
       margin-top: 2px;
     }
@@ -288,7 +301,7 @@
       text-transform: uppercase;
       color: var(--muted);
       text-decoration: underline;
-      text-decoration-color: var(--rule);
+      text-decoration-color: var(--rule-band);
       text-underline-offset: 3px;
       min-height: 24px;
       display: inline-flex;
@@ -302,13 +315,14 @@
     .band-names {
       display: flex;
       flex-direction: column;
+      padding-left: 14px;
       min-width: 0;
     }
 
     .name-row {
       width: 100%;
       min-height: 44px;
-      padding: 8px 4px 8px 0;
+      padding: 6px 4px;
       border-radius: 0;
       display: flex;
       align-items: center;
@@ -321,7 +335,7 @@
     .name-row + .empty-row,
     .empty-row + .name-row,
     .empty-row + .empty-row {
-      border-top: 1px solid var(--rule);
+      border-top: 1px dashed var(--rule);
     }
     .band.peak .name-row + .name-row,
     .band.peak .name-row + .empty-row,
@@ -329,8 +343,8 @@
     .band.peak .empty-row + .empty-row {
       border-top-color: var(--peak-rule);
     }
-    .name-row:hover, .name-row:active { background: var(--surface); }
-    .band.peak .name-row:hover, .band.peak .name-row:active { background: rgba(132, 75, 10, 0.08); }
+    .name-row:hover, .name-row:active { background: rgba(20, 40, 68, 0.05); }
+    .band.peak .name-row:hover, .band.peak .name-row:active { background: rgba(124, 93, 36, 0.1); }
 
     .name-text {
       font-size: 15px;
@@ -363,7 +377,7 @@
     .empty-row {
       width: 100%;
       min-height: 44px;
-      padding: 8px 4px 8px 0;
+      padding: 6px 4px;
       border-radius: 0;
       display: flex;
       align-items: center;
@@ -1234,20 +1248,20 @@
         return out.trimEnd() + '…';
       }
 
-      // ---- Export: Swiss editorial timetable PNG (no cards, no stripes, no blobs) ----
+      // ---- Export: Swiss editorial timetable PNG (clear shift blocks, high scannability) ----
       function renderScheduleCanvas() {
         const W = 1080;
         const margin = 72;
         const contentW = W - margin * 2;
         const headerH = 152;
-        const lineH = 44;
-        const bandPadY = 26;
+        const lineH = 42;
+        const bandPadY = 34;
 
         const waiting = state.people.filter(p => !p.slotId);
         const cap = totalCapacity();
         const filled = state.people.filter(p => p.slotId).length;
 
-        const bandHeights = state.slots.map(s => Math.max(96, bandPadY * 2 + s.capacity * lineH));
+        const bandHeights = state.slots.map(s => Math.max(122, bandPadY * 2 + s.capacity * lineH));
         const totalBandsH = bandHeights.reduce((sum, h) => sum + h, 0);
 
         const waitCols = 2;
@@ -1286,63 +1300,77 @@
         ctx.font = `500 22px ${mono}`;
         ctx.fillText('12:00 – 16:30', W - margin, margin + 52);
 
-        // Crisp 3px navy rule + subtle aged gold accent line on top edge
+        // Crisp 3px navy rule + aged gold accent segment
         let y = margin + headerH;
         ctx.fillStyle = '#142844';
         ctx.fillRect(margin, y - 24, contentW, 3);
         ctx.fillStyle = '#B8904A';
         ctx.fillRect(margin, y - 24, 116, 3);
 
-        // Timetable bands
-        const timeColW = 290;
+        // Timetable bands with clear alternating backgrounds & vertical column rule
+        const divX = margin + 276;
+        const nameX = divX + 34;
+        const maxNameW = W - margin - nameX;
+
         state.slots.forEach((s, idx) => {
           const bh = bandHeights[idx];
           const isPeak = Boolean(s.peak);
+          const isAlt = !isPeak && idx % 2 === 1;
           const list = getSlotPeople(s.id);
 
           if (isPeak) {
-            ctx.fillStyle = '#EFE5CE';
+            ctx.fillStyle = '#EFE2C2';
+            ctx.fillRect(0, y, W, bh);
+          } else if (isAlt) {
+            ctx.fillStyle = '#E9E3D5';
             ctx.fillRect(0, y, W, bh);
           }
+
+          // Vertical divider separating time from names
+          ctx.fillStyle = isPeak ? '#C8AD73' : '#C9C1B0';
+          ctx.fillRect(divX, y + 24, 1.5, bh - 48);
 
           // Time column (left)
           const midY = y + bh / 2;
           ctx.textAlign = 'left';
           ctx.textBaseline = 'middle';
           ctx.fillStyle = '#142844';
-          ctx.font = `600 28px ${mono}`;
-          ctx.fillText(`${s.start} – ${s.end}`, margin, midY - 15);
+          ctx.font = `700 31px ${mono}`;
+          ctx.fillText(`${s.start} – ${s.end}`, margin, midY - 16);
 
           ctx.fillStyle = isPeak ? '#7C5D24' : '#4C586A';
           ctx.font = `600 18px ${sans}`;
           const metaLabel = isPeak
             ? `${roleLabel(s.capacity).toUpperCase()} · PICO`
             : roleLabel(s.capacity).toUpperCase();
-          ctx.fillText(metaLabel, margin, midY + 18);
+          ctx.fillText(metaLabel, margin, midY + 20);
 
-          // Names column (right)
-          const nameX = margin + timeColW;
-          const maxNameW = contentW - timeColW;
+          // Names column (right) — tightly grouped inside each shift
           const startY = y + (bh - s.capacity * lineH) / 2 + lineH / 2;
-
           for (let i = 0; i < s.capacity; i++) {
             const p = list[i];
             const ny = startY + i * lineH;
+            // Subtle dot anchor linking each name to the block
+            ctx.beginPath();
+            ctx.arc(nameX + 5, ny, 4, 0, Math.PI * 2);
+            ctx.fillStyle = p ? (isPeak ? '#B8904A' : '#142844') : '#A8A39A';
+            ctx.fill();
+
             if (p) {
               ctx.fillStyle = '#142844';
-              ctx.font = `500 28px ${sans}`;
-              ctx.fillText(fitText(ctx, p.name, maxNameW), nameX, ny);
+              ctx.font = `600 28px ${sans}`;
+              ctx.fillText(fitText(ctx, p.name, maxNameW - 22), nameX + 22, ny + 1);
             } else {
               ctx.fillStyle = '#6B7482';
               ctx.font = `400 25px ${sans}`;
-              ctx.fillText('— vaga em aberto', nameX, ny);
+              ctx.fillText('vaga em aberto', nameX + 22, ny + 1);
             }
           }
 
           y += bh;
-          // 1px crisp rule between shifts
-          ctx.fillStyle = isPeak ? '#DCC696' : '#D5CCB9';
-          ctx.fillRect(margin, y - 1, contentW, 1);
+          // Crisp 2px horizontal rule clearly separating distinct shifts
+          ctx.fillStyle = isPeak ? '#C8AD73' : '#B9B2A2';
+          ctx.fillRect(0, y - 2, W, 2);
         });
 
         // Optional waiting/reserve section

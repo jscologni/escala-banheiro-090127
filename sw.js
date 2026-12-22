@@ -1,4 +1,4 @@
-const CACHE_NAME = 'escala-banheiro-090127-v5';
+const CACHE_NAME = 'escala-banheiro-090127-v6';
 const ASSETS = [
   './',
   './index.html',
