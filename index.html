@@ -215,18 +215,6 @@
     }
     .status-readout strong { color: var(--ink); font-weight: 600; }
 
-    .hairline-progress {
-      height: 2px;
-      width: 100%;
-      background: transparent;
-      overflow: hidden;
-    }
-    .hairline-progress > div {
-      height: 100%;
-      background: var(--accent);
-      transition: width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
     /* Main */
     main.container {
       flex: 1;
@@ -318,8 +306,8 @@
     .name-row {
       width: 100%;
       min-height: 44px;
-      padding: 8px 6px 8px 10px;
-      border-radius: 6px;
+      padding: 8px 4px 8px 0;
+      border-radius: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -373,8 +361,8 @@
     .empty-row {
       width: 100%;
       min-height: 44px;
-      padding: 8px 6px 8px 10px;
-      border-radius: 6px;
+      padding: 8px 4px 8px 0;
+      border-radius: 0;
       display: flex;
       align-items: center;
       gap: 7px;
@@ -823,7 +811,6 @@
         <span id="progress-text" class="status-readout tabular"><strong>0</strong>/20</span>
       </div>
     </div>
-    <div class="hairline-progress no-print"><div id="progress-bar" style="width:0%"></div></div>
   </header>
 
   <main class="container">
@@ -839,7 +826,7 @@
             <button type="submit" class="btn btn-primary" style="flex-shrink:0">Adicionar</button>
           </div>
           <div class="row">
-            <input id="input-phone" class="input" type="tel" inputmode="tel" placeholder="WhatsApp (opcional)" maxlength="25" />
+            <input id="input-phone" class="input" type="tel" inputmode="tel" placeholder="WhatsApp" maxlength="25" />
             <select id="input-slot" class="select" aria-label="Horário específico"></select>
           </div>
         </form>
@@ -1311,7 +1298,7 @@
 
           if (isPeak) {
             ctx.fillStyle = '#F5ECDC';
-            ctx.fillRect(margin - 24, y, contentW + 48, bh);
+            ctx.fillRect(0, y, W, bh);
           }
 
           // Time column (left)
@@ -1434,9 +1421,7 @@
         const waiting = state.people.filter(p => !p.slotId).length;
         const empty = Math.max(0, cap - assigned);
         const okCount = state.people.filter(p => p.slotId && p.confirmed).length;
-        const pct = cap > 0 ? Math.min(100, Math.round((assigned / cap) * 100)) : 0;
 
-        document.getElementById('progress-bar').style.width = pct + '%';
         document.getElementById('progress-text').innerHTML = `<strong>${assigned}</strong>/${cap}`;
 
         const sub = [];
