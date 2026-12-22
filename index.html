@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#FBF9F5" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#121413" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#F3EFE6" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#142844" media="(prefers-color-scheme: dark)" />
   <meta name="description" content="Escala do banheiro feminino para a assembleia de 09/01/27 (12:00 às 16:30), com sorteio aleatório e exportação para WhatsApp." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -19,56 +19,58 @@
   <title>Banheiro Feminino · 09/01/27</title>
   <style>
     :root {
-      --bg: #FBF9F5;
-      --surface: #F3EFE7;
-      --surface-raised: #FFFFFF;
-      --rule: #DED8CC;
-      --rule-strong: #171918;
-      --ink: #171918;
-      --muted: #59564E;
-      --placeholder: #837E74;
-      --accent: #1E4D3B;
-      --accent-ink: #FBF9F5;
-      --accent-tint: #E7F0EC;
-      --peak-bg: #F5ECDC;
-      --peak-rule: #E3CFAF;
-      --peak-ink: #844B0A;
-      --ok-ink: #1A6340;
-      --ok-tint: #E4F2EB;
-      --danger: #9F2E2E;
-      --danger-tint: #F9EBEB;
+      --bg: #F3EFE6;
+      --surface: #EAE4D6;
+      --surface-raised: #FAF8F3;
+      --rule: #D5CCB9;
+      --rule-strong: #142844;
+      --ink: #142844;
+      --muted: #4C586A;
+      --placeholder: #6B7482;
+      --accent: #142844;
+      --accent-ink: #F3EFE6;
+      --accent-tint: #E2E6EC;
+      --gold: #B8904A;
+      --peak-bg: #EFE5CE;
+      --peak-rule: #DCC696;
+      --peak-ink: #7C5D24;
+      --ok-ink: #1D6342;
+      --ok-tint: #E1EFE8;
+      --danger: #9B2C2C;
+      --danger-tint: #F8E8E8;
       --wa: #1A6641;
       --wa-ink: #FFFFFF;
       --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-      --shadow-sheet: 0 -8px 32px rgba(23, 25, 24, 0.14);
-      --shadow-toast: 0 8px 24px rgba(23, 25, 24, 0.22);
+      --shadow-sheet: 0 -8px 32px rgba(20, 40, 68, 0.16);
+      --shadow-toast: 0 8px 24px rgba(20, 40, 68, 0.24);
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #121413;
-        --surface: #1A1D1B;
-        --surface-raised: #1F2321;
-        --rule: #2A2F2C;
-        --rule-strong: #EAE7E0;
-        --ink: #F1EFEA;
-        --muted: #9E9B93;
-        --placeholder: #6F6D66;
-        --accent: #6BB596;
-        --accent-ink: #0E1512;
-        --accent-tint: #1B2D26;
-        --peak-bg: #221C13;
-        --peak-rule: #4A3920;
-        --peak-ink: #E6AE5E;
-        --ok-ink: #72C79E;
-        --ok-tint: #172B22;
-        --danger: #E58181;
-        --danger-tint: #2C1A1A;
-        --wa: #4CA377;
-        --wa-ink: #0D1611;
-        --shadow-sheet: 0 -10px 36px rgba(0, 0, 0, 0.5);
-        --shadow-toast: 0 10px 28px rgba(0, 0, 0, 0.55);
+        --bg: #142844;
+        --surface: #1B3354;
+        --surface-raised: #102038;
+        --rule: #2A4366;
+        --rule-strong: #F3EFE6;
+        --ink: #F3EFE6;
+        --muted: #B6BECB;
+        --placeholder: #8391A6;
+        --accent: #B8904A;
+        --accent-ink: #142844;
+        --accent-tint: rgba(184, 144, 74, 0.16);
+        --gold: #B8904A;
+        --peak-bg: rgba(184, 144, 74, 0.14);
+        --peak-rule: rgba(184, 144, 74, 0.36);
+        --peak-ink: #E2BE79;
+        --ok-ink: #7CD1A4;
+        --ok-tint: rgba(124, 209, 164, 0.14);
+        --danger: #F08A8A;
+        --danger-tint: rgba(240, 138, 138, 0.14);
+        --wa: #2E8B57;
+        --wa-ink: #F3EFE6;
+        --shadow-sheet: 0 -10px 36px rgba(6, 14, 26, 0.55);
+        --shadow-toast: 0 10px 28px rgba(6, 14, 26, 0.6);
       }
     }
 
@@ -145,7 +147,7 @@
       gap: 6px;
     }
 
-    .meta-sep { color: var(--rule); }
+    .meta-sep { color: var(--gold); font-weight: 600; }
 
     .menu-btn {
       flex-shrink: 0;
@@ -197,7 +199,7 @@
       right: 0;
       bottom: -1px;
       height: 2px;
-      background: var(--rule-strong);
+      background: var(--gold);
     }
     .tab-count {
       font-family: var(--font-mono);
@@ -344,7 +346,7 @@
       flex-shrink: 0;
       color: var(--muted);
     }
-    .mark-lock { color: var(--accent); display: inline-flex; }
+    .mark-lock { color: var(--peak-ink); display: inline-flex; }
     .mark-ok {
       display: inline-flex;
       align-items: center;
@@ -703,7 +705,7 @@
       border: 1px solid var(--rule);
       border-radius: 6px;
       overflow: hidden;
-      background: #FBF9F5;
+      background: #F3EFE6;
     }
     .img-frame img { width: 100%; height: auto; display: block; }
 
@@ -1260,34 +1262,36 @@
         const sans = '"IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
         const mono = '"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace';
 
-        // Flat warm paper ground
-        ctx.fillStyle = '#FBF9F5';
+        // Flat pearl-ivory paper ground
+        ctx.fillStyle = '#F3EFE6';
         ctx.fillRect(0, 0, W, H);
 
         // Top editorial masthead (left title, right date)
         ctx.textBaseline = 'top';
         ctx.textAlign = 'left';
-        ctx.fillStyle = '#171918';
+        ctx.fillStyle = '#142844';
         ctx.font = `700 54px ${sans}`;
         ctx.fillText('Banheiro Feminino', margin, margin);
 
-        ctx.fillStyle = '#59564E';
+        ctx.fillStyle = '#4C586A';
         ctx.font = `400 25px ${sans}`;
         ctx.fillText('Escala de voluntárias · Turnos de 30 min', margin, margin + 72);
 
         ctx.textAlign = 'right';
-        ctx.fillStyle = '#171918';
+        ctx.fillStyle = '#142844';
         ctx.font = `600 32px ${mono}`;
         ctx.fillText('09/01/27', W - margin, margin + 6);
 
-        ctx.fillStyle = '#59564E';
-        ctx.font = `400 22px ${mono}`;
+        ctx.fillStyle = '#7C5D24';
+        ctx.font = `500 22px ${mono}`;
         ctx.fillText('12:00 – 16:30', W - margin, margin + 52);
 
-        // Crisp 3px ink masthead rule
+        // Crisp 3px navy rule + subtle aged gold accent line on top edge
         let y = margin + headerH;
-        ctx.fillStyle = '#171918';
+        ctx.fillStyle = '#142844';
         ctx.fillRect(margin, y - 24, contentW, 3);
+        ctx.fillStyle = '#B8904A';
+        ctx.fillRect(margin, y - 24, 116, 3);
 
         // Timetable bands
         const timeColW = 290;
@@ -1297,7 +1301,7 @@
           const list = getSlotPeople(s.id);
 
           if (isPeak) {
-            ctx.fillStyle = '#F5ECDC';
+            ctx.fillStyle = '#EFE5CE';
             ctx.fillRect(0, y, W, bh);
           }
 
@@ -1305,11 +1309,11 @@
           const midY = y + bh / 2;
           ctx.textAlign = 'left';
           ctx.textBaseline = 'middle';
-          ctx.fillStyle = '#171918';
+          ctx.fillStyle = '#142844';
           ctx.font = `600 28px ${mono}`;
           ctx.fillText(`${s.start} – ${s.end}`, margin, midY - 15);
 
-          ctx.fillStyle = isPeak ? '#844B0A' : '#59564E';
+          ctx.fillStyle = isPeak ? '#7C5D24' : '#4C586A';
           ctx.font = `600 18px ${sans}`;
           const metaLabel = isPeak
             ? `${roleLabel(s.capacity).toUpperCase()} · PICO`
@@ -1325,11 +1329,11 @@
             const p = list[i];
             const ny = startY + i * lineH;
             if (p) {
-              ctx.fillStyle = '#171918';
+              ctx.fillStyle = '#142844';
               ctx.font = `500 28px ${sans}`;
               ctx.fillText(fitText(ctx, p.name, maxNameW), nameX, ny);
             } else {
-              ctx.fillStyle = '#9A948A';
+              ctx.fillStyle = '#6B7482';
               ctx.font = `400 25px ${sans}`;
               ctx.fillText('— vaga em aberto', nameX, ny);
             }
@@ -1337,7 +1341,7 @@
 
           y += bh;
           // 1px crisp rule between shifts
-          ctx.fillStyle = isPeak ? '#E3CFAF' : '#DED8CC';
+          ctx.fillStyle = isPeak ? '#DCC696' : '#D5CCB9';
           ctx.fillRect(margin, y - 1, contentW, 1);
         });
 
@@ -1346,13 +1350,13 @@
           y += 16;
           ctx.textAlign = 'left';
           ctx.textBaseline = 'top';
-          ctx.fillStyle = '#59564E';
+          ctx.fillStyle = '#7C5D24';
           ctx.font = `600 18px ${sans}`;
           ctx.fillText('RESERVA / SEM HORÁRIO DEFINIDO', margin, y + 12);
 
           const colW = contentW / waitCols;
           ctx.font = `500 25px ${sans}`;
-          ctx.fillStyle = '#171918';
+          ctx.fillStyle = '#142844';
           ctx.textBaseline = 'middle';
           waiting.forEach((p, idx) => {
             const col = idx % waitCols;
@@ -1364,21 +1368,23 @@
 
         // Bottom rule + human sign-off
         y += 28;
-        ctx.fillStyle = '#171918';
+        ctx.fillStyle = '#142844';
         ctx.fillRect(margin, y, contentW, 2);
+        ctx.fillStyle = '#B8904A';
+        ctx.fillRect(margin, y, 88, 2);
 
         ctx.textBaseline = 'top';
         ctx.textAlign = 'left';
-        ctx.fillStyle = '#171918';
+        ctx.fillStyle = '#142844';
         ctx.font = `500 23px ${sans}`;
         ctx.fillText('Qualquer imprevisto ou troca, avise o Jonas.', margin, y + 24);
 
-        ctx.fillStyle = '#59564E';
+        ctx.fillStyle = '#4C586A';
         ctx.font = `400 19px ${sans}`;
         ctx.fillText('Obrigado pela disposição.', margin, y + 58);
 
         ctx.textAlign = 'right';
-        ctx.fillStyle = '#59564E';
+        ctx.fillStyle = '#4C586A';
         ctx.font = `500 21px ${mono}`;
         ctx.fillText(`${filled}/${cap} vagas`, W - margin, y + 26);
 
