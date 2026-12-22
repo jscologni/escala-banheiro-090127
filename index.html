@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#2F5D50" />
+  <meta name="theme-color" content="#FBF9F5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121413" media="(prefers-color-scheme: dark)" />
   <meta name="description" content="Escala do banheiro feminino para a assembleia de 09/01/27 (12:00 às 16:30), com sorteio aleatório e exportação para WhatsApp." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -12,61 +13,68 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-  <title>Banheiro Feminino · Assembleia 09/01/27</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Banheiro Feminino · 09/01/27</title>
   <style>
     :root {
-      --bg: #F6F3EC;
-      --bg-bar: rgba(246, 243, 236, 0.94);
-      --card: #FFFFFF;
-      --card-soft: #EDE9E0;
-      --border: #E2DBD0;
-      --border-soft: #EEE9DF;
-      --ink: #1E2522;
-      --muted: #5F6A64;
-      --placeholder: #8D948F;
-      --primary: #2F5D50;
-      --primary-ink: #FFFFFF;
-      --primary-soft: #E5EFEA;
-      --warning: #A6620C;
-      --warning-soft: #FDF3E1;
-      --warning-border: #E9CFA3;
-      --success: #256B45;
-      --danger: #B33A3A;
-      --danger-soft: rgba(179, 58, 58, 0.08);
-      --danger-border: rgba(179, 58, 58, 0.35);
-      --link: #2F5D50;
-      --shadow-sm: 0 1px 2px rgba(30, 37, 34, 0.06);
-      --shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.18);
+      --bg: #FBF9F5;
+      --surface: #F3EFE7;
+      --surface-raised: #FFFFFF;
+      --rule: #DED8CC;
+      --rule-strong: #171918;
+      --ink: #171918;
+      --muted: #59564E;
+      --placeholder: #837E74;
+      --accent: #1E4D3B;
+      --accent-ink: #FBF9F5;
+      --accent-tint: #E7F0EC;
+      --peak-bg: #F5ECDC;
+      --peak-rule: #E3CFAF;
+      --peak-ink: #844B0A;
+      --ok-ink: #1A6340;
+      --ok-tint: #E4F2EB;
+      --danger: #9F2E2E;
+      --danger-tint: #F9EBEB;
+      --wa: #1A6641;
+      --wa-ink: #FFFFFF;
+      --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --shadow-sheet: 0 -8px 32px rgba(23, 25, 24, 0.14);
+      --shadow-toast: 0 8px 24px rgba(23, 25, 24, 0.22);
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #141917;
-        --bg-bar: rgba(20, 25, 23, 0.94);
-        --card: #1D2421;
-        --card-soft: #262F2B;
-        --border: #313C37;
-        --border-soft: #27302C;
-        --ink: #EEF2F0;
-        --muted: #9BA7A1;
-        --placeholder: #73807A;
-        --primary: #4E937E;
-        --primary-ink: #0E1714;
-        --primary-soft: rgba(78, 147, 126, 0.18);
-        --warning: #E6A84E;
-        --warning-soft: rgba(230, 168, 78, 0.14);
-        --warning-border: rgba(230, 168, 78, 0.35);
-        --success: #6BC193;
-        --danger: #E57A7A;
-        --danger-soft: rgba(229, 122, 122, 0.12);
-        --danger-border: rgba(229, 122, 122, 0.4);
-        --link: #7CC2AD;
-        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
-        --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.5);
+        --bg: #121413;
+        --surface: #1A1D1B;
+        --surface-raised: #1F2321;
+        --rule: #2A2F2C;
+        --rule-strong: #EAE7E0;
+        --ink: #F1EFEA;
+        --muted: #9E9B93;
+        --placeholder: #6F6D66;
+        --accent: #6BB596;
+        --accent-ink: #0E1512;
+        --accent-tint: #1B2D26;
+        --peak-bg: #221C13;
+        --peak-rule: #4A3920;
+        --peak-ink: #E6AE5E;
+        --ok-ink: #72C79E;
+        --ok-tint: #172B22;
+        --danger: #E58181;
+        --danger-tint: #2C1A1A;
+        --wa: #4CA377;
+        --wa-ink: #0D1611;
+        --shadow-sheet: 0 -10px 36px rgba(0, 0, 0, 0.5);
+        --shadow-toast: 0 10px 28px rgba(0, 0, 0, 0.55);
       }
     }
 
     *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    ::selection { background: var(--accent); color: var(--accent-ink); }
 
     body {
       margin: 0;
@@ -76,168 +84,577 @@
       flex-direction: column;
       background: var(--bg);
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: 14px;
-      line-height: 1.4;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.45;
       -webkit-font-smoothing: antialiased;
     }
 
     button, input, textarea, select { font: inherit; color: inherit; }
     button { cursor: pointer; background: none; border: none; padding: 0; }
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
-    input[type="text"], textarea, select { font-size: 16px; }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    input[type="text"], input[type="tel"], textarea, select { font-size: 16px; }
 
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
     .tabular { font-variant-numeric: tabular-nums; }
-    .touch { min-height: 44px; }
     .hidden { display: none !important; }
     .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
 
-    /* Header */
-    .header {
+    .container { max-width: 540px; width: 100%; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+
+    /* Masthead (editorial, flat, zero blur) */
+    .masthead {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: var(--bg-bar);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      background: var(--bg);
       padding-top: env(safe-area-inset-top);
+      border-bottom: 1px solid var(--rule);
     }
-    .container { max-width: 512px; width: 100%; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
-    .header-inner { padding-top: 12px; padding-bottom: 10px; }
-    .header-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-    .title { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.015em; }
-    .subtitle { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
 
-    .icon-btn {
-      flex-shrink: 0;
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--ink);
+    .masthead-top {
+      padding-top: 16px;
+      padding-bottom: 10px;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.12s ease;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .icon-btn:active { transform: scale(0.95); }
 
-    .progress-row { margin-top: 12px; display: flex; align-items: center; gap: 12px; }
-    .progress-track { flex: 1; height: 8px; border-radius: 999px; background: var(--card-soft); overflow: hidden; }
-    .progress-fill { height: 100%; border-radius: 999px; background: var(--primary); transition: width 0.28s ease; }
-    .progress-text { font-size: 12px; font-weight: 600; flex-shrink: 0; }
+    .app-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      text-wrap: balance;
+    }
 
-    .summary-sub {
-      margin-top: 6px;
+    .app-meta {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 4px 10px;
-      font-size: 12px;
-      color: var(--muted);
+      gap: 6px;
     }
-    .dot-sep { opacity: 0.4; }
-    .txt-strong { color: var(--ink); font-weight: 600; }
-    .txt-warn { color: var(--warning); font-weight: 600; }
-    .txt-ok { color: var(--success); font-weight: 600; }
 
-    /* Tabs */
-    .tabs {
-      margin-top: 12px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      padding: 4px;
-      border-radius: 12px;
-      background: var(--card-soft);
-      border: 1px solid var(--border);
+    .meta-sep { color: var(--rule); }
+
+    .menu-btn {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.14s ease;
     }
+    .menu-btn:hover, .menu-btn:active { background: var(--surface); }
+
+    /* Underline tabs + hairline progress rail */
+    .tab-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .tabs {
+      display: flex;
+      align-items: stretch;
+      gap: 22px;
+    }
+
     .tab-btn {
+      position: relative;
       min-height: 42px;
-      border-radius: 9px;
+      padding: 0 2px;
       font-size: 14px;
       font-weight: 500;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.14s ease;
+    }
+    .tab-btn.active {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .tab-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--rule-strong);
+    }
+    .tab-count {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .tab-btn.active .tab-count { color: var(--ink); }
+
+    .status-readout {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      padding-bottom: 11px;
+      white-space: nowrap;
+    }
+    .status-readout strong { color: var(--ink); font-weight: 600; }
+
+    .hairline-progress {
+      height: 2px;
+      width: 100%;
+      background: transparent;
+      overflow: hidden;
+    }
+    .hairline-progress > div {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    /* Main */
+    main.container {
+      flex: 1;
+      padding-top: 6px;
+      padding-bottom: 100px;
+    }
+
+    .summary-strip {
+      padding: 10px 0 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      border-bottom: 2px solid var(--rule-strong);
+    }
+    .summary-strip strong { color: var(--ink); font-weight: 600; }
+    .summary-warn { color: var(--peak-ink); font-weight: 600; }
+    .summary-ok { color: var(--ok-ink); font-weight: 600; }
+
+    /* Signature Move: Swiss Timetable Schedule */
+    .timetable { display: flex; flex-direction: column; }
+
+    .band {
+      display: grid;
+      grid-template-columns: 98px minmax(0, 1fr);
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--rule);
+      align-items: start;
+    }
+
+    .band.peak {
+      background: var(--peak-bg);
+      margin-left: -20px;
+      margin-right: -20px;
+      padding-left: 20px;
+      padding-right: 20px;
+      border-bottom-color: var(--peak-rule);
+    }
+
+    .band-time {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-top: 9px;
+    }
+
+    .time-start {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+    .time-end {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .cap-trigger {
+      margin-top: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: underline;
+      text-decoration-color: var(--rule);
+      text-underline-offset: 3px;
+      min-height: 24px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .band.peak .cap-trigger {
+      color: var(--peak-ink);
+      text-decoration-color: var(--peak-rule);
+    }
+
+    .band-names {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .name-row {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 6px 8px 10px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      transition: background 0.12s ease;
+    }
+    .name-row + .name-row,
+    .name-row + .empty-row,
+    .empty-row + .name-row,
+    .empty-row + .empty-row {
+      border-top: 1px solid var(--rule);
+    }
+    .band.peak .name-row + .name-row,
+    .band.peak .name-row + .empty-row,
+    .band.peak .empty-row + .name-row,
+    .band.peak .empty-row + .empty-row {
+      border-top-color: var(--peak-rule);
+    }
+    .name-row:hover, .name-row:active { background: var(--surface); }
+    .band.peak .name-row:hover, .band.peak .name-row:active { background: rgba(132, 75, 10, 0.08); }
+
+    .name-text {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+      min-width: 0;
+    }
+
+    .row-marks {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--muted);
+    }
+    .mark-lock { color: var(--accent); display: inline-flex; }
+    .mark-ok {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ok-ink);
+    }
+    .mark-sent {
+      display: inline-flex;
+      color: var(--muted);
+    }
+
+    .empty-row {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 6px 8px 10px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      text-align: left;
+      font-size: 14px;
+      color: var(--placeholder);
+      transition: color 0.12s ease, background 0.12s ease;
+    }
+    .empty-row:hover, .empty-row:active {
+      color: var(--ink);
+      background: var(--surface);
+    }
+
+    .waiting-block {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 2px solid var(--rule-strong);
+    }
+    .waiting-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .waiting-head h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .waiting-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+    }
+    .wait-item {
+      min-height: 36px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .wait-item:active { background: var(--accent-tint); }
+
+    /* Volunteers view (flat form + hairline list) */
+    .form-section {
+      padding: 16px 0 14px;
+      border-bottom: 2px solid var(--rule-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .row { display: flex; align-items: center; gap: 8px; }
+    .stack-sm { display: flex; flex-direction: column; gap: 6px; }
+    .stack-md { display: flex; flex-direction: column; gap: 14px; }
+
+    .input, .select, .textarea {
+      width: 100%;
+      min-width: 0;
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      background: var(--surface-raised);
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.14s ease;
+    }
+    .input { flex: 1; min-height: 44px; padding: 0 12px; }
+    .select { flex: 1; height: 44px; padding: 0 10px; }
+    .textarea { padding: 12px; resize: none; line-height: 1.45; }
+    .textarea.mono { font-family: var(--font-mono); font-size: 12.5px; }
+    .input::placeholder, .textarea::placeholder { color: var(--placeholder); }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--ink); }
+
+    .form-links {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 2px;
+    }
+    .text-btn {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .text-btn-muted {
+      font-size: 12.5px;
+      color: var(--muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      min-height: 36px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 12px 0 10px;
+      border-bottom: 1px solid var(--rule);
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+    .filter-link {
+      flex-shrink: 0;
+      white-space: nowrap;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+    }
+    .filter-link.active {
+      color: var(--ink);
+      font-weight: 600;
+      border-bottom-color: var(--accent);
+    }
+    .filter-link span {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      margin-left: 3px;
+      opacity: 0.85;
+    }
+
+    .people-list { display: flex; flex-direction: column; }
+    .person-line {
+      width: 100%;
+      min-height: 54px;
+      padding: 10px 2px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+    }
+    .person-line:active { background: var(--surface); }
+    .person-name { font-size: 15px; font-weight: 500; }
+    .person-sub { font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .status-label {
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .st-ok { color: var(--ok-ink); }
+    .st-sent { color: var(--muted); }
+    .st-fixed { color: var(--accent); }
+    .st-wait { color: var(--peak-ink); }
+    .st-auto { color: var(--muted); font-weight: 500; }
+
+    .empty-note {
+      padding: 36px 8px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.985); }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); }
+    .btn-secondary { background: var(--surface-raised); border: 1px solid var(--rule); color: var(--ink); font-weight: 500; }
+    .btn-soft { background: var(--surface); color: var(--ink); font-weight: 500; }
+    .btn-wa { background: var(--wa); color: var(--wa-ink); }
+    .btn-danger { background: var(--danger-tint); color: var(--danger); font-weight: 600; }
+    .btn-block { width: 100%; }
+    .btn-flex { flex: 1; min-width: 0; }
+    .btn-list-item {
+      width: 100%;
+      min-height: 48px;
+      padding: 0 2px;
+      border-bottom: 1px solid var(--rule);
+      justify-content: flex-start;
+      text-align: left;
+      border-radius: 0;
+      font-weight: 500;
+    }
+    .btn-list-item.danger { color: var(--danger); }
+
+    /* Footer bar */
+    .footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-top: 1px solid var(--rule);
+      padding-top: 10px;
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
+    }
+
+    /* Bottom sheet */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(15, 17, 16, 0.48);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    @media (min-width: 640px) {
+      .backdrop { align-items: center; padding: 20px; }
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--bg);
+      border-top: 1px solid var(--rule);
+      border-radius: 16px 16px 0 0;
+      padding-bottom: max(16px, env(safe-area-inset-bottom));
+      box-shadow: var(--shadow-sheet);
+      animation: sheetRise 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    @media (min-width: 640px) {
+      .sheet { border: 1px solid var(--rule); border-radius: 14px; }
+    }
+
+    .sheet-head {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--bg);
+      padding: 14px 20px 12px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .sheet-title { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+    .sheet-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
       color: var(--muted);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-    .tab-btn.active {
-      background: var(--card);
-      color: var(--ink);
-      font-weight: 600;
-      box-shadow: var(--shadow-sm);
-    }
-    .tab-badge {
-      font-size: 11px;
-      padding: 2px 6px;
-      border-radius: 6px;
-      background: var(--card-soft);
-      color: var(--muted);
-    }
-    .tab-btn:not(.active) .tab-badge { background: rgba(128,128,128,0.12); }
-
-    /* Main */
-    main.container { flex: 1; padding-top: 12px; padding-bottom: 108px; }
-    .stack { display: flex; flex-direction: column; gap: 10px; }
-    .stack-sm { display: flex; flex-direction: column; gap: 6px; }
-    .stack-md { display: flex; flex-direction: column; gap: 12px; }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-    }
-    .card.peak {
-      border-color: var(--warning-border);
-    }
-    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-    .slot-time-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .slot-time { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
-    .slot-meta { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .slot-count { font-size: 12px; color: var(--muted); }
-    .slot-count.full { color: var(--success); font-weight: 600; }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 12px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
       flex-shrink: 0;
     }
-    .pill-peak { background: var(--warning-soft); color: var(--warning); font-weight: 600; }
-    .pill-fixed { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
-    .pill-auto { background: var(--card-soft); color: var(--muted); font-weight: 500; }
-    .pill-wait { background: var(--warning-soft); color: var(--warning); font-weight: 600; }
-    .pill-ok { background: rgba(37, 107, 69, 0.14); color: var(--success); font-weight: 600; }
-    .pill-sent { background: var(--card-soft); color: var(--muted); font-weight: 500; }
-    .tabs-3 { grid-template-columns: 1fr 1fr 1fr; }
-    .btn-wa {
-      background: #1F7A4D;
-      color: #FFFFFF;
-      text-decoration: none;
-    }
-    .btn-wa-soft {
-      background: rgba(31, 122, 77, 0.12);
-      border: 1px solid rgba(31, 122, 77, 0.3);
-      color: var(--success);
-      text-decoration: none;
-    }
-    .status-toggle {
+    .sheet-close:hover, .sheet-close:active { background: var(--surface); color: var(--ink); }
+    .sheet-body { padding: 16px 20px; }
+
+    .section-sep { padding-top: 14px; border-top: 1px solid var(--rule); }
+    .hint { margin: 0; font-size: 12.5px; color: var(--muted); }
+    .label-row { font-size: 12px; font-weight: 600; color: var(--muted); }
+
+    .toggle-btn {
       flex: 1;
-      min-height: 40px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
+      min-height: 42px;
+      border-radius: 8px;
+      border: 1px solid var(--rule);
+      background: var(--surface-raised);
       color: var(--muted);
       font-size: 13px;
       font-weight: 500;
@@ -246,13 +663,65 @@
       justify-content: center;
       gap: 6px;
     }
-    .status-toggle.on-sent { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 600; }
-    .status-toggle.on-ok { border-color: var(--success); background: rgba(37, 107, 69, 0.14); color: var(--success); font-weight: 600; }
-    .ind-card {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      border-radius: 12px;
-      padding: 10px 12px;
+    .toggle-btn.on-sent { border-color: var(--accent); background: var(--accent-tint); color: var(--accent); font-weight: 600; }
+    .toggle-btn.on-ok { border-color: var(--ok-ink); background: var(--ok-tint); color: var(--ok-ink); font-weight: 600; }
+
+    .move-line {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 4px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      font-size: 14px;
+    }
+    .move-line.current { font-weight: 700; color: var(--accent); opacity: 1; }
+    .move-line.full { color: var(--muted); }
+    .swap-row { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 0 10px 8px; }
+    .swap-btn {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+    .sheet-tabs {
+      display: flex;
+      gap: 18px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .sheet-tab {
+      min-height: 40px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+    }
+    .sheet-tab.active {
+      color: var(--ink);
+      font-weight: 600;
+      border-bottom-color: var(--rule-strong);
+    }
+
+    .img-frame {
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #FBF9F5;
+    }
+    .img-frame img { width: 100%; height: auto; display: block; }
+
+    .ind-line {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--rule);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -262,287 +731,24 @@
     .ind-btn {
       min-height: 36px;
       padding: 0 10px;
-      border-radius: 9px;
-      font-size: 12px;
+      border-radius: 7px;
+      font-size: 12.5px;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
       gap: 4px;
       text-decoration: none;
     }
-    .row-badges { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
-
-    .cap-btn {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 8px;
-      background: var(--card-soft);
-      color: var(--ink);
-      transition: transform 0.12s ease;
-    }
-    .cap-btn:active { transform: scale(0.95); }
-
-    .slot-row {
-      width: 100%;
-      min-height: 44px;
-      padding: 8px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      text-align: left;
-      transition: transform 0.12s ease, border-color 0.15s ease;
-    }
-    .slot-row:active { transform: scale(0.985); }
-    .slot-name { font-size: 14px; font-weight: 500; min-width: 0; }
-
-    .slot-empty {
-      width: 100%;
-      min-height: 44px;
-      padding: 8px 12px;
-      border-radius: 12px;
-      border: 1px dashed var(--border);
-      background: transparent;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 14px;
-      text-align: left;
-      transition: border-color 0.15s ease, color 0.15s ease;
-    }
-    .slot-empty:active { border-color: var(--primary); color: var(--ink); }
-
-    .wait-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .wait-chip {
-      min-height: 38px;
-      padding: 6px 12px;
-      border-radius: 10px;
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      font-size: 13px;
-      font-weight: 500;
-    }
-
-    /* Form & inputs */
-    .row { display: flex; align-items: center; gap: 8px; }
-    .input {
-      flex: 1;
-      min-width: 0;
-      min-height: 44px;
-      padding: 0 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--ink);
-      outline: none;
-    }
-    .input::placeholder, .textarea::placeholder { color: var(--placeholder); }
-    .input:focus, .textarea:focus, .select:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--primary-soft);
-    }
-    .select {
-      flex: 1;
-      min-width: 0;
-      height: 42px;
-      padding: 0 10px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--ink);
-      outline: none;
-    }
-    .textarea {
-      width: 100%;
-      padding: 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--ink);
-      resize: none;
-      outline: none;
-    }
-    .textarea.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; line-height: 1.45; }
-
-    .btn {
-      min-height: 44px;
-      padding: 0 16px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      transition: transform 0.12s ease, opacity 0.15s ease;
-    }
-    .btn:active:not(:disabled) { transform: scale(0.98); }
-    .btn-primary { background: var(--primary); color: var(--primary-ink); }
-    .btn-secondary { background: var(--card); border: 1px solid var(--border); color: var(--ink); font-weight: 500; }
-    .btn-soft { background: var(--card-soft); border: 1px solid var(--border); color: var(--ink); font-weight: 500; }
-    .btn-danger { background: var(--danger-soft); border: 1px solid var(--danger-border); color: var(--danger); }
-    .btn-block { width: 100%; }
-    .btn-left { width: 100%; justify-content: flex-start; text-align: left; }
-    .btn-flex { flex: 1; min-width: 0; }
-    .btn-link { color: var(--link); font-size: 12px; font-weight: 600; padding: 6px 0; display: inline-flex; align-items: center; gap: 5px; }
-    .btn-muted-link { color: var(--muted); font-size: 12px; text-decoration: underline; text-underline-offset: 2px; padding: 6px 0; }
-
-    .divider-top { padding-top: 10px; border-top: 1px solid var(--border-soft); }
-    .spread { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .hint { font-size: 12px; color: var(--muted); margin: 0; }
-
-    /* Filters */
-    .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
-    .chips::-webkit-scrollbar { display: none; }
-    .chip {
-      flex-shrink: 0;
-      white-space: nowrap;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 500;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-    }
-    .chip.active { background: var(--primary); color: var(--primary-ink); border-color: transparent; font-weight: 600; }
-
-    .person-row {
-      width: 100%;
-      min-height: 52px;
-      padding: 10px 14px;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      text-align: left;
-    }
-    .person-row:active { transform: scale(0.99); }
-    .person-name { font-size: 14px; font-weight: 600; }
-    .person-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-
-    .empty-box {
-      background: var(--card);
-      border: 1px dashed var(--border);
-      border-radius: 16px;
-      padding: 24px 16px;
-      text-align: center;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    /* Footer */
-    .footer {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 20;
-      background: var(--bg-bar);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-top: 1px solid var(--border);
-      padding-top: 10px;
-      padding-bottom: max(12px, env(safe-area-inset-bottom));
-    }
-
-    /* Bottom Sheet */
-    .backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 40;
-      background: rgba(0, 0, 0, 0.5);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-    }
-    @media (min-width: 640px) {
-      .backdrop { align-items: center; padding: 16px; }
-    }
-    .sheet {
-      width: 100%;
-      max-width: 512px;
-      max-height: 90dvh;
-      overflow-y: auto;
-      background: var(--card);
-      border-top: 1px solid var(--border);
-      border-radius: 20px 20px 0 0;
-      padding-bottom: max(14px, env(safe-area-inset-bottom));
-      animation: sheetUp 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-    }
-    @media (min-width: 640px) {
-      .sheet { border: 1px solid var(--border); border-radius: 20px; }
-    }
-    .sheet-head {
-      position: sticky;
-      top: 0;
-      z-index: 2;
-      background: var(--card);
-      padding: 12px 16px 10px;
-      border-bottom: 1px solid var(--border-soft);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .sheet-title { margin: 0; font-size: 16px; font-weight: 700; }
-    .sheet-close {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--card-soft);
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .sheet-body { padding: 16px; }
-
-    .move-btn {
-      width: 100%;
-      min-height: 44px;
-      padding: 8px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      text-align: left;
-    }
-    .move-btn.current { border-color: var(--primary); background: var(--primary-soft); font-weight: 600; opacity: 1; }
-    .move-btn.full { background: var(--card-soft); color: var(--muted); }
-    .swap-wrap { padding-left: 8px; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-    .swap-chip {
-      font-size: 12px;
-      padding: 6px 10px;
-      border-radius: 8px;
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      color: var(--ink);
-    }
-
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .img-frame { border-radius: 14px; border: 1px solid var(--border); overflow: hidden; background: var(--bg); }
-    .img-frame img { width: 100%; height: auto; display: block; }
+    .ind-ok-on { background: var(--ok-tint); color: var(--ok-ink); }
+    .ind-ok-off { background: var(--surface); color: var(--muted); }
+    .ind-wa-sent { background: var(--accent-tint); color: var(--accent); }
 
     /* Toast */
     .toast-wrap {
       position: fixed;
       left: 16px;
       right: 16px;
-      bottom: calc(82px + env(safe-area-inset-bottom));
+      bottom: calc(80px + env(safe-area-inset-bottom));
       z-index: 50;
       max-width: 440px;
       margin: 0 auto;
@@ -550,151 +756,133 @@
     .toast {
       background: var(--ink);
       color: var(--bg);
-      padding: 11px 16px;
-      border-radius: 12px;
-      box-shadow: var(--shadow-lg);
+      padding: 12px 16px;
+      border-radius: 8px;
+      box-shadow: var(--shadow-toast);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       font-size: 14px;
     }
     .toast-action {
       color: var(--bg);
       font-weight: 700;
       text-decoration: underline;
-      text-underline-offset: 2px;
+      text-underline-offset: 3px;
       flex-shrink: 0;
     }
 
-    @keyframes sheetUp {
-      0% { transform: translateY(20px); opacity: 0; }
+    @keyframes sheetRise {
+      0% { transform: translateY(18px); opacity: 0; }
       100% { transform: translateY(0); opacity: 1; }
     }
-    @keyframes pulseSlot {
-      0% { transform: scale(1); }
-      40% { transform: scale(0.985); opacity: 0.72; }
-      100% { transform: scale(1); opacity: 1; }
+    @keyframes slotFlash {
+      0% { opacity: 0.45; }
+      100% { opacity: 1; }
     }
-    .animate-shuffle { animation: pulseSlot 0.28s ease-out both; }
+    .animate-shuffle { animation: slotFlash 0.28s ease-out both; }
 
     @media print {
       .no-print { display: none !important; }
       body { background: #fff !important; color: #000 !important; }
-      .header { position: static; background: #fff; border-bottom: 1px solid #999; }
-      .card { border: 1px solid #999 !important; break-inside: avoid; }
+      .masthead { position: static; }
+      .band.peak { margin-left: 0; margin-right: 0; padding-left: 10px; padding-right: 10px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
-  <header class="header">
-    <div class="container header-inner">
-      <div class="header-top">
+  <header class="masthead">
+    <div class="container">
+      <div class="masthead-top">
         <div style="min-width:0">
-          <h1 class="title truncate">Banheiro Feminino</h1>
-          <p class="subtitle tabular">Assembleia · 09/01/27 · 12:00 às 16:30</p>
+          <h1 class="app-title">Banheiro Feminino</h1>
+          <p class="app-meta tabular">
+            <span>09/01/27</span>
+            <span class="meta-sep">/</span>
+            <span>12:00 às 16:30</span>
+          </p>
         </div>
-        <button id="btn-menu" type="button" aria-label="Mais opções" class="icon-btn no-print">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-            <circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/>
+        <button id="btn-menu" type="button" aria-label="Opções" class="menu-btn no-print">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="5.5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="18.5" r="1.6"/>
           </svg>
         </button>
       </div>
 
-      <div class="progress-row">
-        <div class="progress-track"><div id="progress-bar" class="progress-fill" style="width:0%"></div></div>
-        <span id="progress-text" class="progress-text tabular">0 / 20</span>
+      <div class="tab-bar no-print">
+        <nav class="tabs" role="tablist">
+          <button id="tab-escala" type="button" role="tab" aria-selected="true" class="tab-btn active">
+            Escala <span id="badge-vagas" class="tab-count"></span>
+          </button>
+          <button id="tab-lista" type="button" role="tab" aria-selected="false" class="tab-btn">
+            Voluntárias <span id="badge-total" class="tab-count"></span>
+          </button>
+        </nav>
+        <span id="progress-text" class="status-readout tabular"><strong>0</strong>/20</span>
       </div>
-      <div id="summary-sub" class="summary-sub"></div>
-
-      <nav class="tabs no-print" role="tablist">
-        <button id="tab-escala" type="button" role="tab" aria-selected="true" class="tab-btn active">
-          Escala <span id="badge-vagas" class="tab-badge tabular"></span>
-        </button>
-        <button id="tab-lista" type="button" role="tab" aria-selected="false" class="tab-btn">
-          Voluntárias <span id="badge-total" class="tab-badge tabular"></span>
-        </button>
-      </nav>
     </div>
+    <div class="hairline-progress no-print"><div id="progress-bar" style="width:0%"></div></div>
   </header>
 
-  <!-- Main -->
   <main class="container">
-    <section id="view-escala" class="stack" aria-label="Escala por horário"></section>
+    <div id="summary-sub" class="summary-strip"></div>
 
-    <section id="view-lista" class="stack-md hidden" aria-label="Lista de voluntárias">
-      <div class="card stack">
-        <form id="form-add" class="stack" autocomplete="off">
+    <section id="view-escala" class="timetable" aria-label="Escala por horário"></section>
+
+    <section id="view-lista" class="hidden" aria-label="Lista de voluntárias">
+      <div class="form-section">
+        <form id="form-add" class="stack-sm" autocomplete="off">
           <div class="row">
-            <input id="input-name" class="input" type="text" placeholder="Nome da voluntária..." maxlength="60" />
+            <input id="input-name" class="input" type="text" placeholder="Nome da voluntária" maxlength="60" />
             <button type="submit" class="btn btn-primary" style="flex-shrink:0">Adicionar</button>
           </div>
           <div class="row">
-            <input id="input-phone" class="input" type="tel" inputmode="tel" placeholder="WhatsApp opcional — ex: (11) 99999-9999" maxlength="25" />
-          </div>
-          <div class="row">
-            <label for="input-slot" class="hint" style="flex-shrink:0">Horário:</label>
-            <select id="input-slot" class="select"></select>
+            <input id="input-phone" class="input" type="tel" inputmode="tel" placeholder="WhatsApp (opcional)" maxlength="25" />
+            <select id="input-slot" class="select" aria-label="Horário específico"></select>
           </div>
         </form>
 
-        <div class="divider-top spread">
-          <button id="btn-toggle-bulk" type="button" class="btn-link">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
-              <rect x="8" y="2" width="8" height="4" rx="1"/>
-            </svg>
-            Colar vários nomes de uma vez
+        <div class="form-links">
+          <button id="btn-toggle-bulk" type="button" class="text-btn">
+            Colar lista de nomes
           </button>
-          <button id="btn-load-sample" type="button" class="btn-muted-link hidden">Testar com 20 nomes</button>
+          <button id="btn-load-sample" type="button" class="text-btn-muted hidden">Carregar exemplo (20)</button>
         </div>
 
-        <div id="bulk-panel" class="stack hidden">
+        <div id="bulk-panel" class="stack-sm hidden">
           <textarea id="input-bulk" class="textarea" rows="4"
-            placeholder="Um nome por linha (telefone opcional após - ).&#10;Ex:&#10;Maria Silva - (11) 99999-0001&#10;Ana Souza&#10;Beatriz Lima"></textarea>
-          <div class="spread">
-            <span class="hint">Entram na fila · telefones ficam só no celular</span>
-            <button id="btn-add-bulk" type="button" class="btn btn-primary">Importar nomes</button>
+            placeholder="Um nome por linha (telefone opcional após - ).&#10;Maria Silva - (11) 99999-0001&#10;Ana Souza"></textarea>
+          <div class="row" style="justify-content:space-between">
+            <span class="hint">Entram na fila · telefones ficam só aqui</span>
+            <button id="btn-add-bulk" type="button" class="btn btn-primary" style="min-height:40px">Importar</button>
           </div>
         </div>
       </div>
 
-      <div id="filter-chips" class="chips"></div>
-      <div id="people-list" class="stack-sm"></div>
+      <div id="filter-chips" class="filters"></div>
+      <div id="people-list" class="people-list"></div>
     </section>
   </main>
 
-  <!-- Sticky Footer -->
   <footer class="footer no-print">
     <div class="container row">
       <button id="btn-shuffle" type="button" class="btn btn-primary btn-flex">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0">
-          <polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/>
-          <polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/>
-          <line x1="4" y1="4" x2="9" y2="9"/>
-        </svg>
         <span id="btn-shuffle-label" class="truncate">Sortear horários</span>
       </button>
       <button id="btn-export" type="button" class="btn btn-secondary" style="flex-shrink:0">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
-          <polyline points="16 6 12 2 8 6"/>
-          <line x1="12" y1="2" x2="12" y2="15"/>
-        </svg>
         Exportar
       </button>
     </div>
   </footer>
 
-  <!-- Bottom Sheet -->
   <div id="sheet-backdrop" class="backdrop no-print hidden">
     <div id="sheet-box" class="sheet" role="dialog" aria-modal="true">
       <div class="sheet-head">
         <h2 id="sheet-title" class="sheet-title truncate"></h2>
         <button id="sheet-close" type="button" aria-label="Fechar" class="sheet-close">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
             <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
           </svg>
         </button>
@@ -703,7 +891,6 @@
     </div>
   </div>
 
-  <!-- Toast -->
   <div id="toast" class="toast-wrap no-print hidden">
     <div class="toast">
       <span id="toast-msg" style="min-width:0"></span>
@@ -791,7 +978,7 @@
         if (cap === 1) return 'Solo';
         if (cap === 2) return 'Dupla';
         if (cap === 3) return 'Trio';
-        return cap + ' pessoas';
+        return cap + ' vagas';
       }
 
       function fisherYates(arr) {
@@ -838,7 +1025,7 @@
         showToast('Ação desfeita');
       }
 
-      // ---- Core actions ----
+      // ---- Phone & WhatsApp helpers ----
       function normalizeWaPhone(raw) {
         const digits = String(raw || '').replace(/\D/g, '');
         if (!digits) return '';
@@ -872,9 +1059,7 @@
           '',
           `• *Horário:* ${slot.start} – ${slot.end} (${roleLabel(slot.capacity)})`
         ];
-        if (partners.length > 0) {
-          lines.push(`• *Com:* ${formatPartners(partners)}`);
-        }
+        if (partners.length > 0) lines.push(`• *Com:* ${formatPartners(partners)}`);
         lines.push('');
         lines.push('Qualquer imprevisto ou troca, é só avisar o *Jonas*.');
         lines.push('Muito obrigado pela disposição!');
@@ -918,7 +1103,6 @@
         rawLines.forEach(raw => {
           const cleaned = raw.replace(/^\s*(?:\d+[.)\-–]|\-|\*|•|✓|☑|✔)\s*/, '').trim();
           if (!cleaned) return;
-          // Suporta "Nome - (11) 99999-9999", "Nome | 11999999999" ou "Nome; 11999999999"
           const match = cleaned.match(/^(.+?)\s*(?:\||;|—|–|\s-\s)\s*([\d\s()+\-.]{8,})\s*$/);
           if (match) {
             const name = match[1].trim().replace(/\s+/g, ' ');
@@ -1019,50 +1203,39 @@
         state.people.forEach(p => { if (!p.fixed) p.slotId = null; });
         saveState();
         render();
-        showToast(`${count} volta(ram) para a fila`, 'Desfazer', undoLast);
+        showToast(`${count} voltou(aram) para a fila`, 'Desfazer', undoLast);
       }
 
-      // ---- Export ----
+      // ---- Export: Group text (never includes phone numbers) ----
       function buildScheduleText() {
         const cap = totalCapacity();
         const lines = [
-          '*ESCALA — BANHEIRO FEMININO*',
+          '*Escala — Banheiro Feminino*',
           'Assembleia · 09/01/27 · 12:00 às 16:30',
-          '━━━━━━━━━━━━━━━━━━━━',
+          '──────────────────',
           ''
         ];
         state.slots.forEach(s => {
           const list = getSlotPeople(s.id);
           const role = roleLabel(s.capacity);
-          const peakTag = s.peak ? ' · _pico_' : '';
+          const peakTag = s.peak ? ' · pico' : '';
           lines.push(`*${s.start} – ${s.end}*  (${role}${peakTag})`);
           for (let i = 0; i < s.capacity; i++) {
             const p = list[i];
-            lines.push(p ? `   • ${p.name}` : '   • _[vaga aberta]_');
+            lines.push(p ? `  – ${p.name}` : '  – _vaga aberta_');
           }
           lines.push('');
         });
         const waiting = state.people.filter(p => !p.slotId);
         if (waiting.length > 0) {
-          lines.push('*Reserva / Sem horário*');
-          waiting.forEach(p => lines.push(`   • ${p.name}`));
+          lines.push('*Reserva*');
+          waiting.forEach(p => lines.push(`  – ${p.name}`));
           lines.push('');
         }
-        lines.push('━━━━━━━━━━━━━━━━━━━━');
-        lines.push(`_Total: ${state.people.filter(p => p.slotId).length}/${cap} vagas preenchidas._`);
-        lines.push('_Obrigada pela disposição! Qualquer imprevisto ou troca, avise o Jonas._');
+        lines.push('──────────────────');
+        lines.push(`${state.people.filter(p => p.slotId).length}/${cap} vagas preenchidas.`);
+        lines.push('_Qualquer imprevisto ou troca, avise o Jonas._');
         return lines.join('\n').trim();
-      }
-
-      function drawRoundRect(ctx, x, y, w, h, r) {
-        const radius = Math.min(r, w / 2, h / 2);
-        ctx.beginPath();
-        ctx.moveTo(x + radius, y);
-        ctx.arcTo(x + w, y, x + w, y + h, radius);
-        ctx.arcTo(x + w, y + h, x, y + h, radius);
-        ctx.arcTo(x, y + h, x, y, radius);
-        ctx.arcTo(x, y, x + w, y, radius);
-        ctx.closePath();
       }
 
       function fitText(ctx, text, maxWidth) {
@@ -1072,192 +1245,155 @@
         return out.trimEnd() + '…';
       }
 
+      // ---- Export: Swiss editorial timetable PNG (no cards, no stripes, no blobs) ----
       function renderScheduleCanvas() {
         const W = 1080;
-        const padX = 56;
-        const cardW = W - padX * 2;
-        const innerPadX = 36;
-        const headerH = 228;
-        const gapAfterHeader = 32;
-        const rowGap = 16;
+        const margin = 72;
+        const contentW = W - margin * 2;
+        const headerH = 152;
         const lineH = 44;
-        const rowPadY = 24;
+        const bandPadY = 26;
 
         const waiting = state.people.filter(p => !p.slotId);
         const cap = totalCapacity();
         const filled = state.people.filter(p => p.slotId).length;
 
-        let bodyH = 0;
-        const slotHeights = state.slots.map(s => {
-          const h = Math.max(106, rowPadY * 2 + s.capacity * lineH);
-          bodyH += h + rowGap;
-          return h;
-        });
+        const bandHeights = state.slots.map(s => Math.max(96, bandPadY * 2 + s.capacity * lineH));
+        const totalBandsH = bandHeights.reduce((sum, h) => sum + h, 0);
 
-        let waitH = 0;
         const waitCols = 2;
-        if (waiting.length > 0) {
-          const waitRows = Math.ceil(waiting.length / waitCols);
-          waitH = 76 + waitRows * 42 + 24;
-          bodyH += waitH + rowGap;
-        }
-
-        const footerH = 128;
-        const H = padX + headerH + gapAfterHeader + bodyH + footerH + 16;
+        const waitH = waiting.length > 0 ? 74 + Math.ceil(waiting.length / waitCols) * 42 + 20 : 0;
+        const footerH = 92;
+        const H = margin + headerH + totalBandsH + waitH + footerH + 48;
 
         const canvas = document.createElement('canvas');
         canvas.width = W;
         canvas.height = H;
         const ctx = canvas.getContext('2d');
-        const fontStack = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+        const sans = '"IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        const mono = '"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace';
 
-        ctx.fillStyle = '#F6F3EC';
+        // Flat warm paper ground
+        ctx.fillStyle = '#FBF9F5';
         ctx.fillRect(0, 0, W, H);
 
-        drawRoundRect(ctx, 24, 24, W - 48, H - 48, 36);
-        ctx.strokeStyle = '#E4DDD0';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
-        const hx = padX, hy = padX;
-        drawRoundRect(ctx, hx, hy, cardW, headerH, 28);
-        ctx.fillStyle = '#2F5D50';
-        ctx.fill();
-
-        ctx.save();
-        drawRoundRect(ctx, hx, hy, cardW, headerH, 28);
-        ctx.clip();
-        ctx.fillStyle = 'rgba(255,255,255,0.06)';
-        ctx.beginPath(); ctx.arc(hx + cardW - 60, hy + 20, 180, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(hx + cardW - 180, hy + headerH + 30, 130, 0, Math.PI * 2); ctx.fill();
-        ctx.restore();
-
-        ctx.textAlign = 'left';
+        // Top editorial masthead (left title, right date)
         ctx.textBaseline = 'top';
-        ctx.fillStyle = '#CBE0D8';
-        ctx.font = `600 22px ${fontStack}`;
-        ctx.fillText('ASSEMBLEIA  ·  09 DE JANEIRO DE 2027', hx + 44, hy + 46);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#171918';
+        ctx.font = `700 54px ${sans}`;
+        ctx.fillText('Banheiro Feminino', margin, margin);
 
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = `700 50px ${fontStack}`;
-        ctx.fillText('Banheiro Feminino', hx + 44, hy + 84);
+        ctx.fillStyle = '#59564E';
+        ctx.font = `400 25px ${sans}`;
+        ctx.fillText('Escala de voluntárias · Turnos de 30 min', margin, margin + 72);
 
-        ctx.fillStyle = '#E6F0EC';
-        ctx.font = `400 26px ${fontStack}`;
-        ctx.fillText(`Das 12:00 às 16:30  ·  Turnos de 30 min  ·  ${filled}/${cap} vagas`, hx + 44, hy + 154);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#171918';
+        ctx.font = `600 32px ${mono}`;
+        ctx.fillText('09/01/27', W - margin, margin + 6);
 
-        let y = hy + headerH + gapAfterHeader;
-        const timeColW = 248;
+        ctx.fillStyle = '#59564E';
+        ctx.font = `400 22px ${mono}`;
+        ctx.fillText('12:00 – 16:30', W - margin, margin + 52);
 
+        // Crisp 3px ink masthead rule
+        let y = margin + headerH;
+        ctx.fillStyle = '#171918';
+        ctx.fillRect(margin, y - 24, contentW, 3);
+
+        // Timetable bands
+        const timeColW = 290;
         state.slots.forEach((s, idx) => {
-          const rh = slotHeights[idx];
+          const bh = bandHeights[idx];
           const isPeak = Boolean(s.peak);
           const list = getSlotPeople(s.id);
 
-          drawRoundRect(ctx, padX, y, cardW, rh, 22);
-          ctx.fillStyle = isPeak ? '#FDF6EA' : '#FFFFFF';
-          ctx.fill();
-          ctx.strokeStyle = isPeak ? '#E9CFA3' : '#E5E0D5';
-          ctx.lineWidth = 2;
-          ctx.stroke();
-
           if (isPeak) {
-            ctx.save();
-            drawRoundRect(ctx, padX, y, 10, rh, 5);
-            ctx.clip();
-            ctx.fillStyle = '#C47A1C';
-            ctx.fillRect(padX, y, 10, rh);
-            ctx.restore();
+            ctx.fillStyle = '#F5ECDC';
+            ctx.fillRect(margin - 24, y, contentW + 48, bh);
           }
 
-          const midY = y + rh / 2;
-          ctx.fillStyle = '#1E2522';
-          ctx.font = `700 30px ${fontStack}`;
+          // Time column (left)
+          const midY = y + bh / 2;
+          ctx.textAlign = 'left';
           ctx.textBaseline = 'middle';
-          ctx.fillText(`${s.start} – ${s.end}`, padX + innerPadX, midY - 17);
+          ctx.fillStyle = '#171918';
+          ctx.font = `600 28px ${mono}`;
+          ctx.fillText(`${s.start} – ${s.end}`, margin, midY - 15);
 
-          const badgeText = isPeak ? `${roleLabel(s.capacity)} · Pico` : roleLabel(s.capacity);
-          ctx.font = `600 20px ${fontStack}`;
-          const bw = ctx.measureText(badgeText).width + 26;
-          drawRoundRect(ctx, padX + innerPadX, midY + 7, bw, 32, 16);
-          ctx.fillStyle = isPeak ? '#F2DFC0' : '#E8EFEA';
-          ctx.fill();
-          ctx.fillStyle = isPeak ? '#8F5309' : '#2F5D50';
-          ctx.fillText(badgeText, padX + innerPadX + 13, midY + 23);
+          ctx.fillStyle = isPeak ? '#844B0A' : '#59564E';
+          ctx.font = `600 18px ${sans}`;
+          const metaLabel = isPeak
+            ? `${roleLabel(s.capacity).toUpperCase()} · PICO`
+            : roleLabel(s.capacity).toUpperCase();
+          ctx.fillText(metaLabel, margin, midY + 18);
 
-          const divX = padX + innerPadX + timeColW;
-          ctx.strokeStyle = isPeak ? '#EEDBB9' : '#EAE5DA';
-          ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.moveTo(divX, y + 22); ctx.lineTo(divX, y + rh - 22); ctx.stroke();
-
-          const nameX = divX + 32;
-          const maxNameW = cardW - (nameX - padX) - innerPadX;
-          const startNameY = y + (rh - s.capacity * lineH) / 2 + lineH / 2;
+          // Names column (right)
+          const nameX = margin + timeColW;
+          const maxNameW = contentW - timeColW;
+          const startY = y + (bh - s.capacity * lineH) / 2 + lineH / 2;
 
           for (let i = 0; i < s.capacity; i++) {
             const p = list[i];
-            const ny = startNameY + i * lineH;
-            ctx.beginPath();
-            ctx.arc(nameX + 6, ny, 5.5, 0, Math.PI * 2);
-            ctx.fillStyle = p ? (isPeak ? '#C47A1C' : '#2F5D50') : '#C8C2B5';
-            ctx.fill();
-
+            const ny = startY + i * lineH;
             if (p) {
-              ctx.fillStyle = '#1E2522';
-              ctx.font = `600 28px ${fontStack}`;
-              ctx.fillText(fitText(ctx, p.name, maxNameW - 26), nameX + 26, ny + 1);
+              ctx.fillStyle = '#171918';
+              ctx.font = `500 28px ${sans}`;
+              ctx.fillText(fitText(ctx, p.name, maxNameW), nameX, ny);
             } else {
-              ctx.fillStyle = '#9A958A';
-              ctx.font = `italic 25px ${fontStack}`;
-              ctx.fillText('Vaga em aberto', nameX + 26, ny + 1);
+              ctx.fillStyle = '#9A948A';
+              ctx.font = `400 25px ${sans}`;
+              ctx.fillText('— vaga em aberto', nameX, ny);
             }
           }
 
-          y += rh + rowGap;
+          y += bh;
+          // 1px crisp rule between shifts
+          ctx.fillStyle = isPeak ? '#E3CFAF' : '#DED8CC';
+          ctx.fillRect(margin, y - 1, contentW, 1);
         });
 
+        // Optional waiting/reserve section
         if (waiting.length > 0) {
-          drawRoundRect(ctx, padX, y, cardW, waitH, 22);
-          ctx.fillStyle = '#FFFFFF';
-          ctx.fill();
-          ctx.strokeStyle = '#E5E0D5';
-          ctx.lineWidth = 2;
-          ctx.stroke();
-
-          ctx.fillStyle = '#5F6A64';
-          ctx.font = `700 22px ${fontStack}`;
+          y += 16;
+          ctx.textAlign = 'left';
           ctx.textBaseline = 'top';
-          ctx.fillText('RESERVA / SEM HORÁRIO DEFINIDO', padX + innerPadX, y + 26);
+          ctx.fillStyle = '#59564E';
+          ctx.font = `600 18px ${sans}`;
+          ctx.fillText('RESERVA / SEM HORÁRIO DEFINIDO', margin, y + 12);
 
-          const colW = (cardW - innerPadX * 2) / waitCols;
+          const colW = contentW / waitCols;
+          ctx.font = `500 25px ${sans}`;
+          ctx.fillStyle = '#171918';
           ctx.textBaseline = 'middle';
-          ctx.font = `500 26px ${fontStack}`;
           waiting.forEach((p, idx) => {
             const col = idx % waitCols;
             const row = Math.floor(idx / waitCols);
-            const wx = padX + innerPadX + col * colW;
-            const wy = y + 84 + row * 42;
-            ctx.beginPath(); ctx.arc(wx + 6, wy, 4.5, 0, Math.PI * 2);
-            ctx.fillStyle = '#9A958A'; ctx.fill();
-            ctx.fillStyle = '#2B332F';
-            ctx.fillText(fitText(ctx, p.name, colW - 36), wx + 24, wy + 1);
+            ctx.fillText(fitText(ctx, p.name, colW - 24), margin + col * colW, y + 66 + row * 42);
           });
-          y += waitH + rowGap;
+          y += waitH - 16;
         }
 
-        ctx.strokeStyle = '#DFD8CA';
-        ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(padX + 120, y + 14); ctx.lineTo(W - padX - 120, y + 14); ctx.stroke();
+        // Bottom rule + human sign-off
+        y += 28;
+        ctx.fillStyle = '#171918';
+        ctx.fillRect(margin, y, contentW, 2);
 
-        ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
-        ctx.fillStyle = '#2F5D50';
-        ctx.font = `600 25px ${fontStack}`;
-        ctx.fillText('Obrigada pela disposição e carinho!', W / 2, y + 36);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#171918';
+        ctx.font = `500 23px ${sans}`;
+        ctx.fillText('Qualquer imprevisto ou troca, avise o Jonas.', margin, y + 24);
 
-        ctx.fillStyle = '#6E7570';
-        ctx.font = `400 21px ${fontStack}`;
-        ctx.fillText('Qualquer imprevisto ou troca, avise o Jonas.', W / 2, y + 74);
+        ctx.fillStyle = '#59564E';
+        ctx.font = `400 19px ${sans}`;
+        ctx.fillText('Obrigado pela disposição.', margin, y + 58);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#59564E';
+        ctx.font = `500 21px ${mono}`;
+        ctx.fillText(`${filled}/${cap} vagas`, W - margin, y + 26);
 
         return canvas;
       }
@@ -1283,12 +1419,11 @@
         document.body.removeChild(ta);
       }
 
-      // ---- Icons ----
-      const ICON_LOCK = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
-      const ICON_DICE = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>`;
-      const ICON_PLUS = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`;
-      const ICON_CHECK = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
-      const ICON_WA = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`;
+      // ---- Icons (single consistent 1.75px stroke weight) ----
+      const ICON_LOCK = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
+      const ICON_PLUS = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`;
+      const ICON_CHECK = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+      const ICON_WA = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`;
 
       // ---- Render ----
       function render() {
@@ -1298,30 +1433,29 @@
         const auto = assigned - fixed;
         const waiting = state.people.filter(p => !p.slotId).length;
         const empty = Math.max(0, cap - assigned);
+        const okCount = state.people.filter(p => p.slotId && p.confirmed).length;
         const pct = cap > 0 ? Math.min(100, Math.round((assigned / cap) * 100)) : 0;
 
         document.getElementById('progress-bar').style.width = pct + '%';
-        document.getElementById('progress-text').textContent = `${assigned} / ${cap}`;
+        document.getElementById('progress-text').innerHTML = `<strong>${assigned}</strong>/${cap}`;
 
-        const sub = [
-          `<span><strong class="txt-strong tabular">${fixed}</strong> fixa(s)</span>`,
-          `<span><strong class="txt-strong tabular">${auto}</strong> sorteada(s)</span>`
-        ];
-        if (waiting > 0) sub.push(`<span class="txt-warn tabular">${waiting} sem horário</span>`);
-        else if (empty > 0) sub.push(`<span class="tabular">${empty} vaga(s) aberta(s)</span>`);
-        else sub.push(`<span class="txt-ok">Escala completa</span>`);
-        document.getElementById('summary-sub').innerHTML = sub.join('<span class="dot-sep">·</span>');
+        const sub = [];
+        if (fixed > 0) sub.push(`<span><strong>${fixed}</strong> fixa${fixed > 1 ? 's' : ''}</span>`);
+        if (auto > 0) sub.push(`<span><strong>${auto}</strong> sorteada${auto > 1 ? 's' : ''}</span>`);
+        if (assigned > 0 && okCount > 0) sub.push(`<span class="summary-ok">${okCount} OK</span>`);
+        if (waiting > 0) sub.push(`<span class="summary-warn">${waiting} sem horário</span>`);
+        else if (empty > 0) sub.push(`<span>${empty} aberta${empty > 1 ? 's' : ''}</span>`);
+        else sub.push(`<span class="summary-ok">Completa</span>`);
+        document.getElementById('summary-sub').innerHTML = sub.join('<span style="opacity:.35">·</span>');
 
-        const tabEsc = document.getElementById('tab-escala');
-        const tabLis = document.getElementById('tab-lista');
-        document.getElementById('badge-vagas').textContent = empty > 0 ? `${empty} livre${empty > 1 ? 's' : ''}` : 'ok';
+        document.getElementById('badge-vagas').textContent = empty > 0 ? String(empty) : 'ok';
         document.getElementById('badge-total').textContent = String(state.people.length);
 
         const isEsc = activeTab === 'escala';
-        tabEsc.classList.toggle('active', isEsc);
-        tabLis.classList.toggle('active', !isEsc);
-        tabEsc.setAttribute('aria-selected', String(isEsc));
-        tabLis.setAttribute('aria-selected', String(!isEsc));
+        document.getElementById('tab-escala').classList.toggle('active', isEsc);
+        document.getElementById('tab-lista').classList.toggle('active', !isEsc);
+        document.getElementById('tab-escala').setAttribute('aria-selected', String(isEsc));
+        document.getElementById('tab-lista').setAttribute('aria-selected', String(!isEsc));
         document.getElementById('view-escala').classList.toggle('hidden', !isEsc);
         document.getElementById('view-lista').classList.toggle('hidden', isEsc);
 
@@ -1342,11 +1476,11 @@
       function renderSlotSelect() {
         const sel = document.getElementById('input-slot');
         const prev = sel.value;
-        const opts = ['<option value="">Sem horário (vai para sorteio)</option>'];
+        const opts = ['<option value="">Horário: sorteio</option>'];
         state.slots.forEach(s => {
           const count = getSlotPeople(s.id).length;
           const full = count >= s.capacity;
-          opts.push(`<option value="${s.id}" ${full ? 'disabled' : ''}>${s.start}–${s.end} · ${roleLabel(s.capacity)} (${count}/${s.capacity})${full ? ' cheia' : ''}</option>`);
+          opts.push(`<option value="${s.id}" ${full ? 'disabled' : ''}>${s.start}–${s.end} (${count}/${s.capacity})${full ? ' cheia' : ''}</option>`);
         });
         sel.innerHTML = opts.join('');
         sel.value = (prev && Array.from(sel.options).some(o => o.value === prev && !o.disabled)) ? prev : '';
@@ -1356,42 +1490,37 @@
         const container = document.getElementById('view-escala');
         const html = state.slots.map(s => {
           const list = getSlotPeople(s.id);
-          const isFull = list.length >= s.capacity;
           const rows = [];
           for (let i = 0; i < s.capacity; i++) {
             const p = list[i];
             if (p) {
               const cls = shufflePulse && !p.fixed ? 'animate-shuffle' : '';
               rows.push(`
-                <button type="button" data-person="${p.id}" class="slot-row ${cls}">
-                  <span class="slot-name truncate">${esc(p.name)}</span>
-                  <span class="row-badges">
-                    ${p.confirmed ? `<span class="pill pill-ok" title="Confirmou">${ICON_CHECK} OK</span>` : p.sent ? `<span class="pill pill-sent" title="Mensagem enviada">${ICON_CHECK}</span>` : ''}
-                    <span class="pill ${p.fixed ? 'pill-fixed' : 'pill-auto'}">${p.fixed ? ICON_LOCK : ICON_DICE}</span>
+                <button type="button" data-person="${p.id}" class="name-row ${cls}">
+                  <span class="name-text truncate">${esc(p.name)}</span>
+                  <span class="row-marks">
+                    ${p.confirmed ? `<span class="mark-ok" title="Confirmou">${ICON_CHECK} OK</span>` : p.sent ? `<span class="mark-sent" title="Mensagem enviada">${ICON_CHECK}</span>` : ''}
+                    ${p.fixed ? `<span class="mark-lock" title="Horário fixado">${ICON_LOCK}</span>` : ''}
                   </span>
                 </button>
               `);
             } else {
               rows.push(`
-                <button type="button" data-empty-slot="${s.id}" class="slot-empty no-print">
-                  ${ICON_PLUS} <span>Vaga aberta</span>
+                <button type="button" data-empty-slot="${s.id}" class="empty-row no-print">
+                  ${ICON_PLUS} <span>Livre</span>
                 </button>
               `);
             }
           }
+          const capText = s.peak ? `${roleLabel(s.capacity)} · Pico` : roleLabel(s.capacity);
           return `
-            <article class="card ${s.peak ? 'peak' : ''}">
-              <div class="card-head">
-                <div class="slot-time-wrap">
-                  <span class="slot-time tabular">${s.start} – ${s.end}</span>
-                  ${s.peak ? '<span class="pill pill-peak">Pico</span>' : ''}
-                </div>
-                <div class="slot-meta">
-                  <span class="slot-count tabular ${isFull ? 'full' : ''}">${list.length}/${s.capacity}</span>
-                  <button type="button" data-slot-config="${s.id}" class="cap-btn no-print">${roleLabel(s.capacity)}</button>
-                </div>
+            <article class="band ${s.peak ? 'peak' : ''}">
+              <div class="band-time">
+                <span class="time-start">${s.start}</span>
+                <span class="time-end">${s.end}</span>
+                <button type="button" data-slot-config="${s.id}" class="cap-trigger no-print">${capText}</button>
               </div>
-              <div class="stack-sm">${rows.join('')}</div>
+              <div class="band-names">${rows.join('')}</div>
             </article>
           `;
         });
@@ -1399,15 +1528,15 @@
         const waiting = state.people.filter(p => !p.slotId);
         if (waiting.length > 0) {
           html.push(`
-            <article class="card">
-              <div class="card-head" style="margin-bottom:8px">
-                <h2 style="margin:0;font-size:14px;font-weight:700">Sem horário definido</h2>
-                <span class="pill pill-wait tabular">${waiting.length} na fila</span>
+            <section class="waiting-block">
+              <div class="waiting-head">
+                <h2>Sem horário</h2>
+                <span class="mono" style="font-size:12px;color:var(--peak-ink)">${waiting.length} na fila</span>
               </div>
-              <div class="wait-chips">
-                ${waiting.map(p => `<button type="button" data-person="${p.id}" class="wait-chip">${esc(p.name)}</button>`).join('')}
+              <div class="waiting-list">
+                ${waiting.map(p => `<button type="button" data-person="${p.id}" class="wait-item">${esc(p.name)}</button>`).join('')}
               </div>
-            </article>
+            </section>
           `);
         }
 
@@ -1420,21 +1549,21 @@
       function renderPeople() {
         const counts = {
           todas: state.people.length,
+          pendentes: state.people.filter(p => p.slotId && !p.confirmed).length,
           fila: state.people.filter(p => !p.slotId).length,
           fixas: state.people.filter(p => p.slotId && p.fixed).length,
-          sorteadas: state.people.filter(p => p.slotId && !p.fixed).length,
-          pendentes: state.people.filter(p => p.slotId && !p.confirmed).length
+          sorteadas: state.people.filter(p => p.slotId && !p.fixed).length
         };
         const chips = [
           { id: 'todas', label: 'Todas' },
           { id: 'pendentes', label: 'Falta OK' },
-          { id: 'fila', label: 'Sem horário' },
+          { id: 'fila', label: 'Fila' },
           { id: 'fixas', label: 'Fixas' },
           { id: 'sorteadas', label: 'Sorteadas' }
         ];
         document.getElementById('filter-chips').innerHTML = chips.map(c => `
-          <button type="button" data-filter="${c.id}" class="chip ${activeFilter === c.id ? 'active' : ''}">
-            ${c.label} <span class="tabular">${counts[c.id]}</span>
+          <button type="button" data-filter="${c.id}" class="filter-link ${activeFilter === c.id ? 'active' : ''}">
+            ${c.label}<span>${counts[c.id]}</span>
           </button>
         `).join('');
         document.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => { activeFilter = b.dataset.filter; renderPeople(); });
@@ -1447,9 +1576,9 @@
 
         const listEl = document.getElementById('people-list');
         if (list.length === 0) {
-          listEl.innerHTML = `<div class="empty-box">${state.people.length === 0
-            ? 'Nenhuma voluntária adicionada ainda. Adicione uma acima ou cole a lista do WhatsApp.'
-            : 'Nenhuma voluntária neste filtro.'}</div>`;
+          listEl.innerHTML = `<div class="empty-note">${state.people.length === 0
+            ? 'Nenhuma voluntária ainda. Adicione acima ou cole uma lista do WhatsApp.'
+            : 'Ninguém neste filtro.'}</div>`;
           return;
         }
 
@@ -1464,26 +1593,23 @@
 
         listEl.innerHTML = list.map(p => {
           const slot = p.slotId ? getSlot(p.slotId) : null;
-          const statusSub = [
-            slot ? `${slot.start}–${slot.end}` : 'Sem horário',
-            p.phone ? 'Zap salvo' : ''
-          ].filter(Boolean).join(' · ');
-          const badge = !slot
-            ? '<span class="pill pill-wait">Fila</span>'
+          const sub = [slot ? `${slot.start}–${slot.end}` : 'Sem horário', p.phone ? 'WhatsApp' : ''].filter(Boolean).join(' · ');
+          const status = !slot
+            ? '<span class="status-label st-wait">Fila</span>'
             : p.confirmed
-              ? `<span class="pill pill-ok">${ICON_CHECK} OK</span>`
+              ? `<span class="status-label st-ok">${ICON_CHECK} OK</span>`
               : p.sent
-                ? `<span class="pill pill-sent">Enviada</span>`
+                ? `<span class="status-label st-sent">Enviada</span>`
                 : p.fixed
-                  ? `<span class="pill pill-fixed">${ICON_LOCK} Fixa</span>`
-                  : `<span class="pill pill-auto">${ICON_DICE} Sorteada</span>`;
+                  ? `<span class="status-label st-fixed">${ICON_LOCK} Fixa</span>`
+                  : '<span class="status-label st-auto">Sorteada</span>';
           return `
-            <button type="button" data-person-row="${p.id}" class="person-row">
+            <button type="button" data-person-row="${p.id}" class="person-line">
               <div style="min-width:0">
                 <div class="person-name truncate">${esc(p.name)}</div>
-                <div class="person-sub tabular">${statusSub}</div>
+                <div class="person-sub">${sub}</div>
               </div>
-              ${badge}
+              ${status}
             </button>
           `;
         }).join('');
@@ -1502,25 +1628,25 @@
         const slot = getSlot(slotId);
         if (!slot) return;
         const waiting = state.people.filter(p => !p.slotId);
-        openSheet(`Vaga · ${slot.start} – ${slot.end}`, `
+        openSheet(`${slot.start} – ${slot.end}`, `
           <form id="sheet-new-form" class="stack-sm" autocomplete="off">
-            <label class="hint" style="font-weight:600">Adicionar nome novo (já fica fixo neste horário)</label>
+            <label class="label-row">Novo nome (fica fixado neste horário)</label>
             <div class="row">
-              <input id="sheet-new-name" class="input" type="text" placeholder="Nome da voluntária..." maxlength="60" />
+              <input id="sheet-new-name" class="input" type="text" placeholder="Nome da voluntária" maxlength="60" />
               <button type="submit" class="btn btn-primary" style="flex-shrink:0">Fixar</button>
             </div>
           </form>
-          <div class="divider-top stack-sm">
-            <div class="spread">
-              <span class="hint" style="font-weight:600">Ou escolher da fila (sem horário)</span>
-              <span class="hint tabular">${waiting.length}</span>
+          <div class="section-sep stack-sm">
+            <div class="row" style="justify-content:space-between">
+              <span class="label-row">Escolher da fila</span>
+              <span class="mono" style="font-size:12px;color:var(--muted)">${waiting.length}</span>
             </div>
             ${waiting.length === 0
-              ? '<p class="hint" style="padding:8px 0">Ninguém na fila no momento.</p>'
+              ? '<p class="hint" style="padding:8px 0">Ninguém na fila agora.</p>'
               : waiting.map(p => `
-                <button type="button" data-pick="${p.id}" class="move-btn">
+                <button type="button" data-pick="${p.id}" class="move-line">
                   <span class="truncate" style="font-weight:500">${esc(p.name)}</span>
-                  <span style="font-size:12px;font-weight:600;color:var(--link);flex-shrink:0">Fixar aqui</span>
+                  <span style="font-size:12.5px;font-weight:600;color:var(--accent);flex-shrink:0">Fixar</span>
                 </button>
               `).join('')}
           </div>
@@ -1531,12 +1657,12 @@
           if (!name) return;
           const dup = state.people.find(x => normName(x.name) === normName(name));
           if (dup) showToast(`"${dup.name}" já está na lista`);
-          const res = addPerson(name, slotId, true);
+          const res = addPerson(name, slotId, true, '');
           if (res.ok) { closeSheet(); showToast(`${res.person.name} fixada às ${slot.start}`); }
           else showToast(res.reason);
         };
         document.querySelectorAll('[data-pick]').forEach(b => {
-          b.onclick = () => { assignToSlot(b.dataset.pick, slotId, true); closeSheet(); showToast(`Fixada em ${slot.start} – ${slot.end}`); };
+          b.onclick = () => { assignToSlot(b.dataset.pick, slotId, true); closeSheet(); showToast(`Fixada em ${slot.start}–${slot.end}`); };
         });
       }
 
@@ -1547,17 +1673,17 @@
         const waUrl = buildWhatsAppUrl(p);
         const hasPhone = Boolean(normalizeWaPhone(p.phone));
 
-        const moveBtns = state.slots.map(s => {
+        const moveLines = state.slots.map(s => {
           const ppl = getSlotPeople(s.id);
           const isCur = p.slotId === s.id;
           const full = ppl.length >= s.capacity && !isCur;
           return `
             <div>
-              <button type="button" data-move="${s.id}" ${isCur ? 'disabled' : ''} class="move-btn ${isCur ? 'current' : full ? 'full' : ''}">
-                <span class="tabular">${s.start} – ${s.end} · ${roleLabel(s.capacity)}</span>
-                <span class="hint tabular">${isCur ? 'Atual' : full ? 'Cheia' : `${ppl.length}/${s.capacity}`}</span>
+              <button type="button" data-move="${s.id}" ${isCur ? 'disabled' : ''} class="move-line ${isCur ? 'current' : full ? 'full' : ''}">
+                <span class="mono">${s.start} – ${s.end}</span>
+                <span style="font-size:12px;color:var(--muted)">${isCur ? 'Atual' : full ? 'Cheia' : `${ppl.length}/${s.capacity}`}</span>
               </button>
-              ${full ? `<div class="swap-wrap">${ppl.map(o => `<button type="button" data-swap="${o.id}" class="swap-chip">Trocar com ${esc(o.name)}</button>`).join('')}</div>` : ''}
+              ${full ? `<div class="swap-row">${ppl.map(o => `<button type="button" data-swap="${o.id}" class="swap-btn">Trocar com ${esc(o.name)}</button>`).join('')}</div>` : ''}
             </div>
           `;
         }).join('');
@@ -1565,7 +1691,7 @@
         openSheet(currentSlot ? `${p.name} · ${currentSlot.start}` : p.name, `
           <form id="edit-person-form" class="stack-sm" autocomplete="off">
             <div class="row">
-              <input id="edit-name-input" class="input" type="text" value="${esc(p.name)}" maxlength="60" placeholder="Nome..." />
+              <input id="edit-name-input" class="input" type="text" value="${esc(p.name)}" maxlength="60" placeholder="Nome" />
               <button type="submit" class="btn btn-soft" style="flex-shrink:0">Salvar</button>
             </div>
             <input id="edit-phone-input" class="input" type="tel" inputmode="tel" value="${esc(p.phone || '')}" maxlength="25" placeholder="WhatsApp opcional — ex: (11) 99999-9999" />
@@ -1574,37 +1700,35 @@
           <div class="stack-sm">
             <div class="row">
               <a id="btn-wa-person" href="${waUrl}" target="_blank" rel="noopener" class="btn btn-wa btn-flex">
-                ${ICON_WA} ${hasPhone ? 'Enviar no WhatsApp' : 'WhatsApp (escolher contato)'}
+                ${ICON_WA} ${hasPhone ? 'Enviar no WhatsApp' : 'WhatsApp'}
               </a>
               <button id="btn-copy-person-msg" type="button" class="btn btn-secondary" style="flex-shrink:0">Copiar msg</button>
             </div>
             <div class="row">
-              <button id="btn-toggle-sent" type="button" class="status-toggle ${p.sent ? 'on-sent' : ''}">
-                ${ICON_CHECK} ${p.sent ? 'Mensagem enviada' : 'Marcar enviada'}
+              <button id="btn-toggle-sent" type="button" class="toggle-btn ${p.sent ? 'on-sent' : ''}">
+                ${ICON_CHECK} ${p.sent ? 'Enviada' : 'Marcar enviada'}
               </button>
-              <button id="btn-toggle-ok" type="button" class="status-toggle ${p.confirmed ? 'on-ok' : ''}">
+              <button id="btn-toggle-ok" type="button" class="toggle-btn ${p.confirmed ? 'on-ok' : ''}">
                 ${ICON_CHECK} ${p.confirmed ? 'Confirmou' : 'Marcar OK'}
               </button>
             </div>
-            <p class="hint">O telefone fica só neste celular e nunca aparece no cartaz nem no texto do grupo.</p>
           </div>
 
           ${currentSlot ? `
-            <div class="divider-top row">
+            <div class="section-sep row">
               <button id="btn-toggle-fix" type="button" class="btn btn-secondary btn-flex">
-                ${p.fixed ? `${ICON_DICE} Liberar p/ sorteio` : `${ICON_LOCK} Fixar horário`}
+                ${p.fixed ? 'Liberar p/ sorteio' : 'Fixar neste horário'}
               </button>
-              <button id="btn-unassign" type="button" class="btn btn-soft" style="flex-shrink:0">Tirar da vaga</button>
+              <button id="btn-unassign" type="button" class="btn btn-soft" style="flex-shrink:0">Tirar</button>
             </div>
-          ` : '<p class="hint">Atualmente na fila (será sorteada) ou escolha um horário abaixo para fixar:</p>'}
+          ` : ''}
 
-          <div class="divider-top stack-sm">
-            <span class="hint" style="font-weight:600">${currentSlot ? 'Mover para outro horário (ou trocar de lugar)' : 'Fixar em um horário específico'}</span>
-            ${moveBtns}
+          <div class="section-sep">
+            <div class="label-row" style="margin-bottom:6px">${currentSlot ? 'Mover ou trocar de lugar' : 'Fixar em um horário'}</div>
+            ${moveLines}
           </div>
-          <div class="divider-top">
-            <button id="btn-delete-person" type="button" class="btn btn-danger btn-block">Remover da lista</button>
-          </div>
+
+          <button id="btn-delete-person" type="button" class="btn btn-danger btn-block">Remover da lista</button>
         `);
 
         document.getElementById('edit-person-form').onsubmit = function (e) {
@@ -1614,9 +1738,7 @@
           if (!newName) return;
           p.name = newName;
           p.phone = newPhone;
-          saveState();
-          render();
-          openPersonSheet(p.id);
+          saveState(); render(); openPersonSheet(p.id);
           showToast('Cadastro atualizado');
         };
 
@@ -1626,40 +1748,16 @@
             p.phone = typedPhone;
             document.getElementById('btn-wa-person').href = buildWhatsAppUrl(p);
           }
-          p.sent = true;
-          saveState();
-          render();
+          p.sent = true; saveState(); render();
           const btn = document.getElementById('btn-toggle-sent');
-          if (btn) {
-            btn.classList.add('on-sent');
-            btn.innerHTML = `${ICON_CHECK} Mensagem enviada`;
-          }
+          if (btn) { btn.classList.add('on-sent'); btn.innerHTML = `${ICON_CHECK} Enviada`; }
         };
-
-        document.getElementById('btn-copy-person-msg').onclick = () => {
-          copyText(buildPersonMessage(p), 'Mensagem individual copiada!');
-        };
-
-        document.getElementById('btn-toggle-sent').onclick = () => {
-          p.sent = !p.sent;
-          saveState();
-          render();
-          openPersonSheet(p.id);
-        };
-
-        document.getElementById('btn-toggle-ok').onclick = () => {
-          p.confirmed = !p.confirmed;
-          if (p.confirmed) p.sent = true;
-          saveState();
-          render();
-          openPersonSheet(p.id);
-        };
+        document.getElementById('btn-copy-person-msg').onclick = () => copyText(buildPersonMessage(p), 'Mensagem copiada!');
+        document.getElementById('btn-toggle-sent').onclick = () => { p.sent = !p.sent; saveState(); render(); openPersonSheet(p.id); };
+        document.getElementById('btn-toggle-ok').onclick = () => { p.confirmed = !p.confirmed; if (p.confirmed) p.sent = true; saveState(); render(); openPersonSheet(p.id); };
 
         const fixBtn = document.getElementById('btn-toggle-fix');
-        if (fixBtn) fixBtn.onclick = () => {
-          p.fixed = !p.fixed; saveState(); render(); closeSheet();
-          showToast(p.fixed ? 'Horário fixado (não muda no sorteio)' : 'Liberada para o sorteio');
-        };
+        if (fixBtn) fixBtn.onclick = () => { p.fixed = !p.fixed; saveState(); render(); closeSheet(); showToast(p.fixed ? 'Horário fixado' : 'Liberada para o sorteio'); };
         const unBtn = document.getElementById('btn-unassign');
         if (unBtn) unBtn.onclick = () => { assignToSlot(p.id, null, false); closeSheet(); showToast(`${p.name} voltou para a fila`); };
         document.querySelectorAll('[data-move]').forEach(b => b.onclick = () => {
@@ -1680,40 +1778,40 @@
         const s = getSlot(slotId);
         if (!s) return;
         const count = getSlotPeople(s.id).length;
-        openSheet(`Turno · ${s.start} – ${s.end}`, `
-          <p class="hint">Quantas mulheres neste horário?</p>
+        openSheet(`${s.start} – ${s.end}`, `
+          <p class="hint">Vagas neste turno:</p>
           <div class="grid-3">
             ${[2, 3, 4].map(n => `
               <button type="button" data-cap="${n}" class="btn ${s.capacity === n ? 'btn-primary' : 'btn-secondary'}">
-                ${roleLabel(n)} (${n})
+                ${roleLabel(n)}
               </button>
             `).join('')}
           </div>
-          ${count > 0 ? `<p class="hint">Se reduzir abaixo de ${count}, as últimas serão movidas para a fila (sem apagar nomes).</p>` : ''}
+          ${count > 0 ? `<p class="hint">Ao reduzir abaixo de ${count}, as últimas voltam para a fila (nomes preservados).</p>` : ''}
         `);
         document.querySelectorAll('[data-cap]').forEach(b => b.onclick = () => {
           const newCap = Number(b.dataset.cap);
           s.capacity = newCap;
           const ppl = getSlotPeople(s.id).sort((a, b2) => (b2.fixed ? 1 : 0) - (a.fixed ? 1 : 0));
           if (ppl.length > newCap) ppl.slice(newCap).forEach(extra => { extra.slotId = null; extra.fixed = false; });
-          saveState(); render(); closeSheet(); showToast(`${s.start}–${s.end} ajustado para ${roleLabel(newCap)}`);
+          saveState(); render(); closeSheet(); showToast(`${s.start}–${s.end}: ${roleLabel(newCap)}`);
         });
       }
 
       function openMenuSheet() {
         const autoCount = state.people.filter(p => p.slotId && !p.fixed).length;
         openSheet('Opções', `
-          <div class="stack-sm">
-            <button id="m-export-img" type="button" class="btn btn-secondary btn-left">Exportar imagem bonita (PNG)</button>
-            <button id="m-preview" type="button" class="btn btn-secondary btn-left">Ver texto formatado p/ grupo</button>
-            <button id="m-individual" type="button" class="btn btn-secondary btn-left">Enviar lembrete individual (WhatsApp)</button>
-            <button id="m-reshuffle" type="button" ${state.people.filter(p => !p.fixed).length === 0 ? 'disabled' : ''} class="btn btn-secondary btn-left">Reembaralhar todas as não-fixas</button>
-            <button id="m-clear-auto" type="button" ${autoCount === 0 ? 'disabled' : ''} class="btn btn-secondary btn-left">Limpar sorteio (manter fixas)</button>
-            <button id="m-print" type="button" class="btn btn-secondary btn-left">Imprimir / Salvar PDF</button>
-            <button id="m-reset-all" type="button" class="btn btn-danger btn-left">Apagar tudo e recomeçar</button>
+          <div>
+            <button id="m-export-img" type="button" class="btn btn-list-item">Exportar cartaz (PNG)</button>
+            <button id="m-preview" type="button" class="btn btn-list-item">Texto para grupo (WhatsApp)</button>
+            <button id="m-individual" type="button" class="btn btn-list-item">Envio individual (WhatsApp)</button>
+            <button id="m-reshuffle" type="button" ${state.people.filter(p => !p.fixed).length === 0 ? 'disabled' : ''} class="btn btn-list-item">Reembaralhar não-fixas</button>
+            <button id="m-clear-auto" type="button" ${autoCount === 0 ? 'disabled' : ''} class="btn btn-list-item">Limpar sorteio (manter fixas)</button>
+            <button id="m-print" type="button" class="btn btn-list-item">Imprimir / Salvar PDF</button>
+            <button id="m-reset-all" type="button" class="btn btn-list-item danger" style="border-bottom:none">Apagar tudo e recomeçar</button>
           </div>
-          <div id="m-confirm-reset" class="divider-top stack-sm hidden">
-            <p class="hint">Tem certeza? Todos os nomes salvos neste celular serão apagados.</p>
+          <div id="m-confirm-reset" class="section-sep stack-sm hidden">
+            <p class="hint">Todos os nomes salvos neste aparelho serão apagados.</p>
             <div class="row">
               <button id="m-cancel-reset" type="button" class="btn btn-soft btn-flex">Cancelar</button>
               <button id="m-do-reset" type="button" class="btn btn-danger btn-flex">Apagar</button>
@@ -1744,7 +1842,7 @@
           .sort((a, b) => slotOrder[a.slotId] - slotOrder[b.slotId] || a.name.localeCompare(b.name, 'pt-BR'));
 
         if (assigned.length === 0) {
-          container.innerHTML = '<div class="empty-box">Nenhuma voluntária alocada em horário ainda. Preencha ou sorteie a escala primeiro.</div>';
+          container.innerHTML = '<div class="empty-note">Ninguém alocado ainda. Preencha ou sorteie a escala primeiro.</div>';
           return;
         }
 
@@ -1752,23 +1850,23 @@
         const okCount = assigned.filter(p => p.confirmed).length;
 
         container.innerHTML = `
-          <p class="hint tabular">${sentCount}/${assigned.length} enviada(s) · ${okCount}/${assigned.length} confirmada(s). Telefones nunca vão para o grupo.</p>
-          <div class="stack-sm">
+          <p class="hint mono">${sentCount}/${assigned.length} enviada(s) · ${okCount}/${assigned.length} OK</p>
+          <div>
             ${assigned.map(p => {
               const s = getSlot(p.slotId);
               const hasPhone = Boolean(normalizeWaPhone(p.phone));
               const waUrl = buildWhatsAppUrl(p);
               return `
-                <div class="ind-card">
+                <div class="ind-line">
                   <div style="min-width:0">
                     <div class="person-name truncate">${esc(p.name)}</div>
-                    <div class="person-sub tabular">${s.start}–${s.end}${hasPhone ? ' · Zap salvo' : ' · sem nº'}</div>
+                    <div class="person-sub">${s.start}–${s.end}${hasPhone ? ' · Zap' : ''}</div>
                   </div>
                   <div class="ind-actions">
-                    <button type="button" data-ind-ok="${p.id}" class="ind-btn ${p.confirmed ? 'pill-ok' : 'btn-soft'}" title="Marcar confirmação">
-                      ${ICON_CHECK} ${p.confirmed ? 'OK' : 'OK?'}
+                    <button type="button" data-ind-ok="${p.id}" class="ind-btn ${p.confirmed ? 'ind-ok-on' : 'ind-ok-off'}">
+                      ${ICON_CHECK} OK
                     </button>
-                    <a href="${waUrl}" target="_blank" rel="noopener" data-ind-wa="${p.id}" class="ind-btn ${p.sent ? 'btn-wa-soft' : 'btn-wa'}">
+                    <a href="${waUrl}" target="_blank" rel="noopener" data-ind-wa="${p.id}" class="ind-btn ${p.sent ? 'ind-wa-sent' : 'btn-wa'}">
                       ${ICON_WA} ${p.sent ? 'Reenviar' : 'Enviar'}
                     </a>
                   </div>
@@ -1782,9 +1880,7 @@
           a.onclick = () => {
             const p = state.people.find(x => x.id === a.dataset.indWa);
             if (!p) return;
-            p.sent = true;
-            saveState();
-            render();
+            p.sent = true; saveState(); render();
             setTimeout(renderIndividualList, 120);
           };
         });
@@ -1794,9 +1890,7 @@
             if (!p) return;
             p.confirmed = !p.confirmed;
             if (p.confirmed) p.sent = true;
-            saveState();
-            render();
-            renderIndividualList();
+            saveState(); render(); renderIndividualList();
           };
         });
       }
@@ -1808,30 +1902,29 @@
         const dataUrl = canvas.toDataURL('image/png');
         const filename = 'escala-banheiro-09-01-27.png';
 
-        openSheet('Exportar para WhatsApp', `
-          <div class="tabs tabs-3" style="margin-top:0">
-            <button id="exp-tab-img" type="button" class="tab-btn">Cartaz</button>
-            <button id="exp-tab-txt" type="button" class="tab-btn">Grupo</button>
-            <button id="exp-tab-ind" type="button" class="tab-btn">Individual</button>
+        openSheet('Exportar', `
+          <div class="sheet-tabs">
+            <button id="exp-tab-img" type="button" class="sheet-tab">Cartaz</button>
+            <button id="exp-tab-txt" type="button" class="sheet-tab">Grupo</button>
+            <button id="exp-tab-ind" type="button" class="sheet-tab">Individual</button>
           </div>
 
           <div id="exp-panel-img" class="stack-md">
             <div class="img-frame">
-              <img src="${dataUrl}" alt="Prévia da escala do banheiro feminino" />
+              <img src="${dataUrl}" alt="Cartaz da escala do banheiro feminino" />
             </div>
-            <p class="hint" style="text-align:center">Toque abaixo para enviar ao WhatsApp ou baixar — também pode segurar o dedo na imagem para salvar.</p>
             <div class="row">
-              <button id="btn-share-img" type="button" class="btn btn-primary btn-flex">Enviar / Compartilhar</button>
+              <button id="btn-share-img" type="button" class="btn btn-primary btn-flex">Compartilhar</button>
               <button id="btn-download-img" type="button" class="btn btn-secondary" style="flex-shrink:0">Baixar PNG</button>
             </div>
           </div>
 
           <div id="exp-panel-txt" class="stack-md hidden">
-            <textarea id="preview-ta" class="textarea mono" readonly rows="13"></textarea>
-            <button id="btn-preview-copy" type="button" class="btn btn-primary btn-block">Copiar texto para WhatsApp</button>
+            <textarea id="preview-ta" class="textarea mono" readonly rows="14"></textarea>
+            <button id="btn-preview-copy" type="button" class="btn btn-primary btn-block">Copiar texto</button>
           </div>
 
-          <div id="exp-panel-ind" class="stack-md hidden">
+          <div id="exp-panel-ind" class="stack-sm hidden">
             <div id="exp-ind-list" class="stack-sm"></div>
           </div>
         `);
@@ -1859,7 +1952,7 @@
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
-          showToast('Imagem PNG salva!');
+          showToast('PNG salvo!');
         }
 
         document.getElementById('btn-download-img').onclick = downloadImage;
@@ -1871,7 +1964,7 @@
               navigator.share({
                 files: [file],
                 title: 'Escala — Banheiro Feminino (09/01/27)',
-                text: 'Escala do banheiro feminino para a assembleia de 09/01/27.'
+                text: 'Escala do banheiro feminino para 09/01/27.'
               }).catch(() => {});
             } else {
               downloadImage();
@@ -1879,7 +1972,7 @@
             }
           }, 'image/png');
         };
-        document.getElementById('btn-preview-copy').onclick = () => copyText(text, 'Escala copiada para o WhatsApp!');
+        document.getElementById('btn-preview-copy').onclick = () => copyText(text, 'Texto copiado!');
       }
 
       // ---- Listeners ----
@@ -1890,6 +1983,7 @@
       document.getElementById('btn-export').onclick = () => openExportSheet('imagem');
       document.getElementById('sheet-close').onclick = closeSheet;
       document.getElementById('sheet-backdrop').onclick = (e) => { if (e.target.id === 'sheet-backdrop') closeSheet(); };
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
 
       document.getElementById('form-add').onsubmit = function (e) {
         e.preventDefault();
@@ -1906,7 +2000,7 @@
           phoneInp.value = '';
           inp.focus();
           if (dup) showToast(`Adicionada (já existia "${dup.name}")`);
-          else if (slotId) { const s = getSlot(slotId); showToast(`${res.person.name} fixada em ${s.start}–${s.end}`); }
+          else if (slotId) { const s = getSlot(slotId); showToast(`${res.person.name} fixada às ${s.start}`); }
           else showToast(`${res.person.name} entrou na fila`);
         } else {
           showToast(res.reason);
@@ -1933,7 +2027,7 @@
         ta.value = '';
         document.getElementById('bulk-panel').classList.add('hidden');
         saveState(); render();
-        showToast(skipped > 0 ? `${added} adicionada(s) · ${skipped} repetida(s) ignorada(s)` : `${added} nome(s) adicionado(s) na fila`);
+        showToast(skipped > 0 ? `${added} adicionada(s) · ${skipped} repetida(s)` : `${added} nome(s) na fila`);
       };
 
       document.getElementById('btn-load-sample').onclick = () => {
