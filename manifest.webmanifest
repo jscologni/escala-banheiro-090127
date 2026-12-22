@@ -1,0 +1,26 @@
+{
+  "name": "Banheiro Feminino · Assembleia 09/01/27",
+  "short_name": "Escala 09/01",
+  "description": "Organizador de escala para o banheiro feminino da assembleia de 09/01/27 (12:00 às 16:30).",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F3EC",
+  "theme_color": "#2F5D50",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

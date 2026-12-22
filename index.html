@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#2F5D50" />
+  <meta name="description" content="Escala do banheiro feminino para a assembleia de 09/01/27 (12:00 às 16:30), com sorteio aleatório e exportação para WhatsApp." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Escala 09/01" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <title>Banheiro Feminino · Assembleia 09/01/27</title>
+  <style>
+    :root {
+      --bg: #F6F3EC;
+      --bg-bar: rgba(246, 243, 236, 0.94);
+      --card: #FFFFFF;
+      --card-soft: #EDE9E0;
+      --border: #E2DBD0;
+      --border-soft: #EEE9DF;
+      --ink: #1E2522;
+      --muted: #5F6A64;
+      --placeholder: #8D948F;
+      --primary: #2F5D50;
+      --primary-ink: #FFFFFF;
+      --primary-soft: #E5EFEA;
+      --warning: #A6620C;
+      --warning-soft: #FDF3E1;
+      --warning-border: #E9CFA3;
+      --success: #256B45;
+      --danger: #B33A3A;
+      --danger-soft: rgba(179, 58, 58, 0.08);
+      --danger-border: rgba(179, 58, 58, 0.35);
+      --link: #2F5D50;
+      --shadow-sm: 0 1px 2px rgba(30, 37, 34, 0.06);
+      --shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.18);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141917;
+        --bg-bar: rgba(20, 25, 23, 0.94);
+        --card: #1D2421;
+        --card-soft: #262F2B;
+        --border: #313C37;
+        --border-soft: #27302C;
+        --ink: #EEF2F0;
+        --muted: #9BA7A1;
+        --placeholder: #73807A;
+        --primary: #4E937E;
+        --primary-ink: #0E1714;
+        --primary-soft: rgba(78, 147, 126, 0.18);
+        --warning: #E6A84E;
+        --warning-soft: rgba(230, 168, 78, 0.14);
+        --warning-border: rgba(230, 168, 78, 0.35);
+        --success: #6BC193;
+        --danger: #E57A7A;
+        --danger-soft: rgba(229, 122, 122, 0.12);
+        --danger-border: rgba(229, 122, 122, 0.4);
+        --link: #7CC2AD;
+        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+        --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.5);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea, select { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; padding: 0; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    input[type="text"], textarea, select { font-size: 16px; }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .touch { min-height: 44px; }
+    .hidden { display: none !important; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg-bar);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+    }
+    .container { max-width: 512px; width: 100%; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+    .header-inner { padding-top: 12px; padding-bottom: 10px; }
+    .header-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .title { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.015em; }
+    .subtitle { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+
+    .icon-btn {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease;
+    }
+    .icon-btn:active { transform: scale(0.95); }
+
+    .progress-row { margin-top: 12px; display: flex; align-items: center; gap: 12px; }
+    .progress-track { flex: 1; height: 8px; border-radius: 999px; background: var(--card-soft); overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 999px; background: var(--primary); transition: width 0.28s ease; }
+    .progress-text { font-size: 12px; font-weight: 600; flex-shrink: 0; }
+
+    .summary-sub {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .dot-sep { opacity: 0.4; }
+    .txt-strong { color: var(--ink); font-weight: 600; }
+    .txt-warn { color: var(--warning); font-weight: 600; }
+    .txt-ok { color: var(--success); font-weight: 600; }
+
+    /* Tabs */
+    .tabs {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+    }
+    .tab-btn {
+      min-height: 42px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+    .tab-badge {
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--card-soft);
+      color: var(--muted);
+    }
+    .tab-btn:not(.active) .tab-badge { background: rgba(128,128,128,0.12); }
+
+    /* Main */
+    main.container { flex: 1; padding-top: 12px; padding-bottom: 108px; }
+    .stack { display: flex; flex-direction: column; gap: 10px; }
+    .stack-sm { display: flex; flex-direction: column; gap: 6px; }
+    .stack-md { display: flex; flex-direction: column; gap: 12px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+    }
+    .card.peak {
+      border-color: var(--warning-border);
+    }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .slot-time-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .slot-time { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+    .slot-meta { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .slot-count { font-size: 12px; color: var(--muted); }
+    .slot-count.full { color: var(--success); font-weight: 600; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pill-peak { background: var(--warning-soft); color: var(--warning); font-weight: 600; }
+    .pill-fixed { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+    .pill-auto { background: var(--card-soft); color: var(--muted); font-weight: 500; }
+    .pill-wait { background: var(--warning-soft); color: var(--warning); font-weight: 600; }
+
+    .cap-btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--card-soft);
+      color: var(--ink);
+      transition: transform 0.12s ease;
+    }
+    .cap-btn:active { transform: scale(0.95); }
+
+    .slot-row {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .slot-row:active { transform: scale(0.985); }
+    .slot-name { font-size: 14px; font-weight: 500; min-width: 0; }
+
+    .slot-empty {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      text-align: left;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .slot-empty:active { border-color: var(--primary); color: var(--ink); }
+
+    .wait-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .wait-chip {
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* Form & inputs */
+    .row { display: flex; align-items: center; gap: 8px; }
+    .input {
+      flex: 1;
+      min-width: 0;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      outline: none;
+    }
+    .input::placeholder, .textarea::placeholder { color: var(--placeholder); }
+    .input:focus, .textarea:focus, .select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .select {
+      flex: 1;
+      min-width: 0;
+      height: 42px;
+      padding: 0 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      outline: none;
+    }
+    .textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      resize: none;
+      outline: none;
+    }
+    .textarea.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; line-height: 1.45; }
+
+    .btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: var(--primary-ink); }
+    .btn-secondary { background: var(--card); border: 1px solid var(--border); color: var(--ink); font-weight: 500; }
+    .btn-soft { background: var(--card-soft); border: 1px solid var(--border); color: var(--ink); font-weight: 500; }
+    .btn-danger { background: var(--danger-soft); border: 1px solid var(--danger-border); color: var(--danger); }
+    .btn-block { width: 100%; }
+    .btn-left { width: 100%; justify-content: flex-start; text-align: left; }
+    .btn-flex { flex: 1; min-width: 0; }
+    .btn-link { color: var(--link); font-size: 12px; font-weight: 600; padding: 6px 0; display: inline-flex; align-items: center; gap: 5px; }
+    .btn-muted-link { color: var(--muted); font-size: 12px; text-decoration: underline; text-underline-offset: 2px; padding: 6px 0; }
+
+    .divider-top { padding-top: 10px; border-top: 1px solid var(--border-soft); }
+    .spread { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .hint { font-size: 12px; color: var(--muted); margin: 0; }
+
+    /* Filters */
+    .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+    }
+    .chip.active { background: var(--primary); color: var(--primary-ink); border-color: transparent; font-weight: 600; }
+
+    .person-row {
+      width: 100%;
+      min-height: 52px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+    }
+    .person-row:active { transform: scale(0.99); }
+    .person-name { font-size: 14px; font-weight: 600; }
+    .person-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .empty-box {
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      padding: 24px 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      background: var(--bg-bar);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
+    }
+
+    /* Bottom Sheet */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    @media (min-width: 640px) {
+      .backdrop { align-items: center; padding: 16px; }
+    }
+    .sheet {
+      width: 100%;
+      max-width: 512px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      border-radius: 20px 20px 0 0;
+      padding-bottom: max(14px, env(safe-area-inset-bottom));
+      animation: sheetUp 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+    @media (min-width: 640px) {
+      .sheet { border: 1px solid var(--border); border-radius: 20px; }
+    }
+    .sheet-head {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--card);
+      padding: 12px 16px 10px;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .sheet-title { margin: 0; font-size: 16px; font-weight: 700; }
+    .sheet-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--card-soft);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sheet-body { padding: 16px; }
+
+    .move-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+    }
+    .move-btn.current { border-color: var(--primary); background: var(--primary-soft); font-weight: 600; opacity: 1; }
+    .move-btn.full { background: var(--card-soft); color: var(--muted); }
+    .swap-wrap { padding-left: 8px; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .swap-chip {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .img-frame { border-radius: 14px; border: 1px solid var(--border); overflow: hidden; background: var(--bg); }
+    .img-frame img { width: 100%; height: auto; display: block; }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: calc(82px + env(safe-area-inset-bottom));
+      z-index: 50;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    .toast {
+      background: var(--ink);
+      color: var(--bg);
+      padding: 11px 16px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+    }
+    .toast-action {
+      color: var(--bg);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      flex-shrink: 0;
+    }
+
+    @keyframes sheetUp {
+      0% { transform: translateY(20px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes pulseSlot {
+      0% { transform: scale(1); }
+      40% { transform: scale(0.985); opacity: 0.72; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-shuffle { animation: pulseSlot 0.28s ease-out both; }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .header { position: static; background: #fff; border-bottom: 1px solid #999; }
+      .card { border: 1px solid #999 !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <div style="min-width:0">
+          <h1 class="title truncate">Banheiro Feminino</h1>
+          <p class="subtitle tabular">Assembleia · 09/01/27 · 12:00 às 16:30</p>
+        </div>
+        <button id="btn-menu" type="button" aria-label="Mais opções" class="icon-btn no-print">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="progress-row">
+        <div class="progress-track"><div id="progress-bar" class="progress-fill" style="width:0%"></div></div>
+        <span id="progress-text" class="progress-text tabular">0 / 20</span>
+      </div>
+      <div id="summary-sub" class="summary-sub"></div>
+
+      <nav class="tabs no-print" role="tablist">
+        <button id="tab-escala" type="button" role="tab" aria-selected="true" class="tab-btn active">
+          Escala <span id="badge-vagas" class="tab-badge tabular"></span>
+        </button>
+        <button id="tab-lista" type="button" role="tab" aria-selected="false" class="tab-btn">
+          Voluntárias <span id="badge-total" class="tab-badge tabular"></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="container">
+    <section id="view-escala" class="stack" aria-label="Escala por horário"></section>
+
+    <section id="view-lista" class="stack-md hidden" aria-label="Lista de voluntárias">
+      <div class="card stack">
+        <form id="form-add" class="stack" autocomplete="off">
+          <div class="row">
+            <input id="input-name" class="input" type="text" placeholder="Nome da voluntária..." maxlength="60" />
+            <button type="submit" class="btn btn-primary" style="flex-shrink:0">Adicionar</button>
+          </div>
+          <div class="row">
+            <label for="input-slot" class="hint" style="flex-shrink:0">Horário:</label>
+            <select id="input-slot" class="select"></select>
+          </div>
+        </form>
+
+        <div class="divider-top spread">
+          <button id="btn-toggle-bulk" type="button" class="btn-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+              <rect x="8" y="2" width="8" height="4" rx="1"/>
+            </svg>
+            Colar vários nomes de uma vez
+          </button>
+          <button id="btn-load-sample" type="button" class="btn-muted-link hidden">Testar com 20 nomes</button>
+        </div>
+
+        <div id="bulk-panel" class="stack hidden">
+          <textarea id="input-bulk" class="textarea" rows="4"
+            placeholder="Cole um nome por linha (ou separados por vírgula).&#10;Ex:&#10;Maria Silva&#10;Ana Souza&#10;Beatriz Lima"></textarea>
+          <div class="spread">
+            <span class="hint">Entram na fila para sorteio</span>
+            <button id="btn-add-bulk" type="button" class="btn btn-primary">Importar nomes</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="filter-chips" class="chips"></div>
+      <div id="people-list" class="stack-sm"></div>
+    </section>
+  </main>
+
+  <!-- Sticky Footer -->
+  <footer class="footer no-print">
+    <div class="container row">
+      <button id="btn-shuffle" type="button" class="btn btn-primary btn-flex">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0">
+          <polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/>
+          <polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/>
+          <line x1="4" y1="4" x2="9" y2="9"/>
+        </svg>
+        <span id="btn-shuffle-label" class="truncate">Sortear horários</span>
+      </button>
+      <button id="btn-export" type="button" class="btn btn-secondary" style="flex-shrink:0">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+          <polyline points="16 6 12 2 8 6"/>
+          <line x1="12" y1="2" x2="12" y2="15"/>
+        </svg>
+        Exportar
+      </button>
+    </div>
+  </footer>
+
+  <!-- Bottom Sheet -->
+  <div id="sheet-backdrop" class="backdrop no-print hidden">
+    <div id="sheet-box" class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-head">
+        <h2 id="sheet-title" class="sheet-title truncate"></h2>
+        <button id="sheet-close" type="button" aria-label="Fechar" class="sheet-close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div id="sheet-content" class="sheet-body stack-md"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast-wrap no-print hidden">
+    <div class="toast">
+      <span id="toast-msg" style="min-width:0"></span>
+      <button id="toast-action" type="button" class="toast-action hidden"></button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js').catch(function () {});
+        });
+      }
+
+      const STORAGE_KEY = 'assembleia_banheiro_090127_v1';
+
+      const DEFAULT_SLOTS = [
+        { id: 's1', start: '12:00', end: '12:30', capacity: 2, peak: false },
+        { id: 's2', start: '12:30', end: '13:00', capacity: 3, peak: true },
+        { id: 's3', start: '13:00', end: '13:30', capacity: 3, peak: true },
+        { id: 's4', start: '13:30', end: '14:00', capacity: 2, peak: false },
+        { id: 's5', start: '14:00', end: '14:30', capacity: 2, peak: false },
+        { id: 's6', start: '14:30', end: '15:00', capacity: 2, peak: false },
+        { id: 's7', start: '15:00', end: '15:30', capacity: 2, peak: false },
+        { id: 's8', start: '15:30', end: '16:00', capacity: 2, peak: false },
+        { id: 's9', start: '16:00', end: '16:30', capacity: 2, peak: false }
+      ];
+
+      const SAMPLE_NAMES = [
+        'Maria Silva', 'Ana Paula', 'Beatriz Costa', 'Camila Santos', 'Daniela Oliveira',
+        'Eduarda Lima', 'Fernanda Rocha', 'Gabriela Alves', 'Helena Ribeiro', 'Isabela Martins',
+        'Juliana Ferreira', 'Karen Dias', 'Larissa Mendes', 'Mariana Barros', 'Natália Gomes',
+        'Patrícia Nunes', 'Raquel Castro', 'Sabrina Pinto', 'Tatiane Lopes', 'Vanessa Duarte'
+      ];
+
+      let state = loadState();
+      let activeTab = 'escala';
+      let activeFilter = 'todas';
+      let shufflePulse = false;
+      let toastTimer = null;
+      let lastUndo = null;
+
+      function createDefaultState() {
+        return { slots: DEFAULT_SLOTS.map(s => ({ ...s })), people: [] };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.slots) || !Array.isArray(parsed.people)) {
+            return createDefaultState();
+          }
+          return parsed;
+        } catch (e) {
+          return createDefaultState();
+        }
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function uid() {
+        return 'p_' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+      }
+
+      function esc(str) {
+        return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+
+      function normName(name) {
+        return name.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ');
+      }
+
+      function getSlot(slotId) { return state.slots.find(s => s.id === slotId) || null; }
+      function getSlotPeople(slotId) { return state.people.filter(p => p.slotId === slotId); }
+      function totalCapacity() { return state.slots.reduce((sum, s) => sum + s.capacity, 0); }
+
+      function roleLabel(cap) {
+        if (cap === 1) return 'Solo';
+        if (cap === 2) return 'Dupla';
+        if (cap === 3) return 'Trio';
+        return cap + ' pessoas';
+      }
+
+      function fisherYates(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          let j;
+          if (window.crypto && window.crypto.getRandomValues) {
+            const buf = new Uint32Array(1);
+            window.crypto.getRandomValues(buf);
+            j = buf[0] % (i + 1);
+          } else {
+            j = Math.floor(Math.random() * (i + 1));
+          }
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function showToast(msg, actionLabel, onAction) {
+        const el = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        const btn = document.getElementById('toast-action');
+        if (actionLabel && typeof onAction === 'function') {
+          btn.textContent = actionLabel;
+          btn.classList.remove('hidden');
+          btn.onclick = function () { hideToast(); onAction(); };
+        } else {
+          btn.classList.add('hidden');
+          btn.onclick = null;
+        }
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(hideToast, actionLabel ? 4500 : 2600);
+      }
+
+      function hideToast() { document.getElementById('toast').classList.add('hidden'); }
+      function snapshotForUndo() { lastUndo = JSON.parse(JSON.stringify(state)); }
+      function undoLast() {
+        if (!lastUndo) return;
+        state = lastUndo;
+        lastUndo = null;
+        saveState();
+        render();
+        showToast('Ação desfeita');
+      }
+
+      // ---- Core actions ----
+      function addPerson(rawName, slotId, fixed) {
+        const name = rawName.trim().replace(/\s+/g, ' ');
+        if (!name) return { ok: false, reason: 'Digite um nome' };
+        if (slotId) {
+          const slot = getSlot(slotId);
+          if (!slot) slotId = null;
+          else if (getSlotPeople(slotId).length >= slot.capacity) {
+            return { ok: false, reason: 'Horário já está cheio' };
+          }
+        }
+        const p = { id: uid(), name, slotId: slotId || null, fixed: slotId ? Boolean(fixed) : false };
+        state.people.push(p);
+        saveState();
+        render();
+        return { ok: true, person: p };
+      }
+
+      function parseBulkNames(text) {
+        return text
+          .split(/[\n,;]+/)
+          .map(line => line.replace(/^\s*(?:\d+[.)\-–]|\-|\*|•|✓|☑|✔)\s*/, '').trim().replace(/\s+/g, ' '))
+          .filter(Boolean);
+      }
+
+      function assignToSlot(personId, targetSlotId, asFixed) {
+        const p = state.people.find(x => x.id === personId);
+        if (!p) return;
+        if (!targetSlotId) {
+          p.slotId = null;
+          p.fixed = false;
+        } else {
+          const slot = getSlot(targetSlotId);
+          if (!slot) return;
+          const others = getSlotPeople(targetSlotId).filter(x => x.id !== p.id);
+          if (others.length >= slot.capacity) { showToast('Esse horário já está cheio'); return; }
+          p.slotId = targetSlotId;
+          p.fixed = Boolean(asFixed);
+        }
+        saveState();
+        render();
+      }
+
+      function swapPeople(personIdA, personIdB) {
+        const a = state.people.find(x => x.id === personIdA);
+        const b = state.people.find(x => x.id === personIdB);
+        if (!a || !b) return;
+        const tmpSlot = a.slotId;
+        const tmpFixed = a.fixed;
+        a.slotId = b.slotId;
+        a.fixed = Boolean(a.slotId);
+        b.slotId = tmpSlot;
+        b.fixed = tmpSlot ? tmpFixed : false;
+        saveState();
+        render();
+        showToast('Troca realizada');
+      }
+
+      function runShuffle(mode) {
+        const queued = state.people.filter(p => !p.slotId);
+        const assignedAuto = state.people.filter(p => p.slotId && !p.fixed);
+        const cap = totalCapacity();
+        const emptyBefore = Math.max(0, cap - state.people.filter(p => p.slotId).length);
+
+        let actualMode = mode;
+        if (!actualMode) actualMode = (queued.length > 0 && emptyBefore > 0) ? 'fill' : 'reshuffle';
+
+        if (actualMode === 'reshuffle') {
+          if (assignedAuto.length === 0 && queued.length === 0) { showToast('Não há nomes livres para sortear'); return; }
+          snapshotForUndo();
+          state.people.forEach(p => { if (!p.fixed) p.slotId = null; });
+        } else {
+          if (queued.length === 0) { showToast('Ninguém na fila para sortear'); return; }
+          if (emptyBefore === 0) { showToast('Todas as vagas já estão preenchidas'); return; }
+          snapshotForUndo();
+        }
+
+        const pool = fisherYates(state.people.filter(p => !p.slotId));
+        const openSlots = [];
+        const maxCap = Math.max(...state.slots.map(s => s.capacity));
+        for (let level = 1; level <= maxCap; level++) {
+          const levelSlots = [];
+          state.slots.forEach(s => {
+            if (level <= s.capacity && getSlotPeople(s.id).length < level) levelSlots.push(s.id);
+          });
+          openSlots.push(...fisherYates(levelSlots));
+        }
+
+        let placed = 0;
+        for (let i = 0; i < Math.min(pool.length, openSlots.length); i++) {
+          pool[i].slotId = openSlots[i];
+          pool[i].fixed = false;
+          placed++;
+        }
+
+        shufflePulse = true;
+        saveState();
+        render();
+        setTimeout(() => { shufflePulse = false; }, 350);
+
+        const remaining = state.people.filter(p => !p.slotId).length;
+        if (placed === 0) showToast('Sem vagas livres para sortear');
+        else if (remaining > 0) showToast(`${placed} sorteada(s) · ${remaining} na reserva`, 'Desfazer', undoLast);
+        else showToast(actualMode === 'reshuffle' ? `${placed} nome(s) reembaralhado(s)` : `${placed} nome(s) sorteado(s)`, 'Desfazer', undoLast);
+      }
+
+      function clearAutoAssignments() {
+        const count = state.people.filter(p => p.slotId && !p.fixed).length;
+        if (!count) { showToast('Nenhuma sorteada para limpar'); return; }
+        snapshotForUndo();
+        state.people.forEach(p => { if (!p.fixed) p.slotId = null; });
+        saveState();
+        render();
+        showToast(`${count} volta(ram) para a fila`, 'Desfazer', undoLast);
+      }
+
+      // ---- Export ----
+      function buildScheduleText() {
+        const cap = totalCapacity();
+        const lines = [
+          '*ESCALA — BANHEIRO FEMININO*',
+          'Assembleia · 09/01/27 · 12:00 às 16:30',
+          '━━━━━━━━━━━━━━━━━━━━',
+          ''
+        ];
+        state.slots.forEach(s => {
+          const list = getSlotPeople(s.id);
+          const role = roleLabel(s.capacity);
+          const peakTag = s.peak ? ' · _pico_' : '';
+          lines.push(`*${s.start} – ${s.end}*  (${role}${peakTag})`);
+          for (let i = 0; i < s.capacity; i++) {
+            const p = list[i];
+            lines.push(p ? `   • ${p.name}` : '   • _[vaga aberta]_');
+          }
+          lines.push('');
+        });
+        const waiting = state.people.filter(p => !p.slotId);
+        if (waiting.length > 0) {
+          lines.push('*Reserva / Sem horário*');
+          waiting.forEach(p => lines.push(`   • ${p.name}`));
+          lines.push('');
+        }
+        lines.push('━━━━━━━━━━━━━━━━━━━━');
+        lines.push(`_Total: ${state.people.filter(p => p.slotId).length}/${cap} vagas preenchidas._`);
+        lines.push('_Obrigada pela disposição! Se precisar trocar de horário, avise com antecedência._');
+        return lines.join('\n').trim();
+      }
+
+      function drawRoundRect(ctx, x, y, w, h, r) {
+        const radius = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.arcTo(x + w, y, x + w, y + h, radius);
+        ctx.arcTo(x + w, y + h, x, y + h, radius);
+        ctx.arcTo(x, y + h, x, y, radius);
+        ctx.arcTo(x, y, x + w, y, radius);
+        ctx.closePath();
+      }
+
+      function fitText(ctx, text, maxWidth) {
+        if (ctx.measureText(text).width <= maxWidth) return text;
+        let out = text;
+        while (out.length > 3 && ctx.measureText(out + '…').width > maxWidth) out = out.slice(0, -1);
+        return out.trimEnd() + '…';
+      }
+
+      function renderScheduleCanvas() {
+        const W = 1080;
+        const padX = 56;
+        const cardW = W - padX * 2;
+        const innerPadX = 36;
+        const headerH = 228;
+        const gapAfterHeader = 32;
+        const rowGap = 16;
+        const lineH = 44;
+        const rowPadY = 24;
+
+        const waiting = state.people.filter(p => !p.slotId);
+        const cap = totalCapacity();
+        const filled = state.people.filter(p => p.slotId).length;
+
+        let bodyH = 0;
+        const slotHeights = state.slots.map(s => {
+          const h = Math.max(106, rowPadY * 2 + s.capacity * lineH);
+          bodyH += h + rowGap;
+          return h;
+        });
+
+        let waitH = 0;
+        const waitCols = 2;
+        if (waiting.length > 0) {
+          const waitRows = Math.ceil(waiting.length / waitCols);
+          waitH = 76 + waitRows * 42 + 24;
+          bodyH += waitH + rowGap;
+        }
+
+        const footerH = 128;
+        const H = padX + headerH + gapAfterHeader + bodyH + footerH + 16;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+        const fontStack = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+
+        ctx.fillStyle = '#F6F3EC';
+        ctx.fillRect(0, 0, W, H);
+
+        drawRoundRect(ctx, 24, 24, W - 48, H - 48, 36);
+        ctx.strokeStyle = '#E4DDD0';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        const hx = padX, hy = padX;
+        drawRoundRect(ctx, hx, hy, cardW, headerH, 28);
+        ctx.fillStyle = '#2F5D50';
+        ctx.fill();
+
+        ctx.save();
+        drawRoundRect(ctx, hx, hy, cardW, headerH, 28);
+        ctx.clip();
+        ctx.fillStyle = 'rgba(255,255,255,0.06)';
+        ctx.beginPath(); ctx.arc(hx + cardW - 60, hy + 20, 180, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(hx + cardW - 180, hy + headerH + 30, 130, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillStyle = '#CBE0D8';
+        ctx.font = `600 22px ${fontStack}`;
+        ctx.fillText('ASSEMBLEIA  ·  09 DE JANEIRO DE 2027', hx + 44, hy + 46);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `700 50px ${fontStack}`;
+        ctx.fillText('Banheiro Feminino', hx + 44, hy + 84);
+
+        ctx.fillStyle = '#E6F0EC';
+        ctx.font = `400 26px ${fontStack}`;
+        ctx.fillText(`Das 12:00 às 16:30  ·  Turnos de 30 min  ·  ${filled}/${cap} vagas`, hx + 44, hy + 154);
+
+        let y = hy + headerH + gapAfterHeader;
+        const timeColW = 248;
+
+        state.slots.forEach((s, idx) => {
+          const rh = slotHeights[idx];
+          const isPeak = Boolean(s.peak);
+          const list = getSlotPeople(s.id);
+
+          drawRoundRect(ctx, padX, y, cardW, rh, 22);
+          ctx.fillStyle = isPeak ? '#FDF6EA' : '#FFFFFF';
+          ctx.fill();
+          ctx.strokeStyle = isPeak ? '#E9CFA3' : '#E5E0D5';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          if (isPeak) {
+            ctx.save();
+            drawRoundRect(ctx, padX, y, 10, rh, 5);
+            ctx.clip();
+            ctx.fillStyle = '#C47A1C';
+            ctx.fillRect(padX, y, 10, rh);
+            ctx.restore();
+          }
+
+          const midY = y + rh / 2;
+          ctx.fillStyle = '#1E2522';
+          ctx.font = `700 30px ${fontStack}`;
+          ctx.textBaseline = 'middle';
+          ctx.fillText(`${s.start} – ${s.end}`, padX + innerPadX, midY - 17);
+
+          const badgeText = isPeak ? `${roleLabel(s.capacity)} · Pico` : roleLabel(s.capacity);
+          ctx.font = `600 20px ${fontStack}`;
+          const bw = ctx.measureText(badgeText).width + 26;
+          drawRoundRect(ctx, padX + innerPadX, midY + 7, bw, 32, 16);
+          ctx.fillStyle = isPeak ? '#F2DFC0' : '#E8EFEA';
+          ctx.fill();
+          ctx.fillStyle = isPeak ? '#8F5309' : '#2F5D50';
+          ctx.fillText(badgeText, padX + innerPadX + 13, midY + 23);
+
+          const divX = padX + innerPadX + timeColW;
+          ctx.strokeStyle = isPeak ? '#EEDBB9' : '#EAE5DA';
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(divX, y + 22); ctx.lineTo(divX, y + rh - 22); ctx.stroke();
+
+          const nameX = divX + 32;
+          const maxNameW = cardW - (nameX - padX) - innerPadX;
+          const startNameY = y + (rh - s.capacity * lineH) / 2 + lineH / 2;
+
+          for (let i = 0; i < s.capacity; i++) {
+            const p = list[i];
+            const ny = startNameY + i * lineH;
+            ctx.beginPath();
+            ctx.arc(nameX + 6, ny, 5.5, 0, Math.PI * 2);
+            ctx.fillStyle = p ? (isPeak ? '#C47A1C' : '#2F5D50') : '#C8C2B5';
+            ctx.fill();
+
+            if (p) {
+              ctx.fillStyle = '#1E2522';
+              ctx.font = `600 28px ${fontStack}`;
+              ctx.fillText(fitText(ctx, p.name, maxNameW - 26), nameX + 26, ny + 1);
+            } else {
+              ctx.fillStyle = '#9A958A';
+              ctx.font = `italic 25px ${fontStack}`;
+              ctx.fillText('Vaga em aberto', nameX + 26, ny + 1);
+            }
+          }
+
+          y += rh + rowGap;
+        });
+
+        if (waiting.length > 0) {
+          drawRoundRect(ctx, padX, y, cardW, waitH, 22);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fill();
+          ctx.strokeStyle = '#E5E0D5';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.fillStyle = '#5F6A64';
+          ctx.font = `700 22px ${fontStack}`;
+          ctx.textBaseline = 'top';
+          ctx.fillText('RESERVA / SEM HORÁRIO DEFINIDO', padX + innerPadX, y + 26);
+
+          const colW = (cardW - innerPadX * 2) / waitCols;
+          ctx.textBaseline = 'middle';
+          ctx.font = `500 26px ${fontStack}`;
+          waiting.forEach((p, idx) => {
+            const col = idx % waitCols;
+            const row = Math.floor(idx / waitCols);
+            const wx = padX + innerPadX + col * colW;
+            const wy = y + 84 + row * 42;
+            ctx.beginPath(); ctx.arc(wx + 6, wy, 4.5, 0, Math.PI * 2);
+            ctx.fillStyle = '#9A958A'; ctx.fill();
+            ctx.fillStyle = '#2B332F';
+            ctx.fillText(fitText(ctx, p.name, colW - 36), wx + 24, wy + 1);
+          });
+          y += waitH + rowGap;
+        }
+
+        ctx.strokeStyle = '#DFD8CA';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(padX + 120, y + 14); ctx.lineTo(W - padX - 120, y + 14); ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillStyle = '#2F5D50';
+        ctx.font = `600 25px ${fontStack}`;
+        ctx.fillText('Obrigada pela disposição e carinho!', W / 2, y + 36);
+
+        ctx.fillStyle = '#6E7570';
+        ctx.font = `400 21px ${fontStack}`;
+        ctx.fillText('Se precisar trocar de horário, avise com antecedência.', W / 2, y + 74);
+
+        return canvas;
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg || 'Copiado!')).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { document.execCommand('copy'); showToast(successMsg || 'Copiado!'); }
+        catch (e) { showToast('Não foi possível copiar automaticamente'); }
+        document.body.removeChild(ta);
+      }
+
+      // ---- Icons ----
+      const ICON_LOCK = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
+      const ICON_DICE = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>`;
+      const ICON_PLUS = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`;
+
+      // ---- Render ----
+      function render() {
+        const cap = totalCapacity();
+        const assigned = state.people.filter(p => p.slotId).length;
+        const fixed = state.people.filter(p => p.slotId && p.fixed).length;
+        const auto = assigned - fixed;
+        const waiting = state.people.filter(p => !p.slotId).length;
+        const empty = Math.max(0, cap - assigned);
+        const pct = cap > 0 ? Math.min(100, Math.round((assigned / cap) * 100)) : 0;
+
+        document.getElementById('progress-bar').style.width = pct + '%';
+        document.getElementById('progress-text').textContent = `${assigned} / ${cap}`;
+
+        const sub = [
+          `<span><strong class="txt-strong tabular">${fixed}</strong> fixa(s)</span>`,
+          `<span><strong class="txt-strong tabular">${auto}</strong> sorteada(s)</span>`
+        ];
+        if (waiting > 0) sub.push(`<span class="txt-warn tabular">${waiting} sem horário</span>`);
+        else if (empty > 0) sub.push(`<span class="tabular">${empty} vaga(s) aberta(s)</span>`);
+        else sub.push(`<span class="txt-ok">Escala completa</span>`);
+        document.getElementById('summary-sub').innerHTML = sub.join('<span class="dot-sep">·</span>');
+
+        const tabEsc = document.getElementById('tab-escala');
+        const tabLis = document.getElementById('tab-lista');
+        document.getElementById('badge-vagas').textContent = empty > 0 ? `${empty} livre${empty > 1 ? 's' : ''}` : 'ok';
+        document.getElementById('badge-total').textContent = String(state.people.length);
+
+        const isEsc = activeTab === 'escala';
+        tabEsc.classList.toggle('active', isEsc);
+        tabLis.classList.toggle('active', !isEsc);
+        tabEsc.setAttribute('aria-selected', String(isEsc));
+        tabLis.setAttribute('aria-selected', String(!isEsc));
+        document.getElementById('view-escala').classList.toggle('hidden', !isEsc);
+        document.getElementById('view-lista').classList.toggle('hidden', isEsc);
+
+        const btnShuf = document.getElementById('btn-shuffle');
+        const labelShuf = document.getElementById('btn-shuffle-label');
+        if (waiting > 0 && empty > 0) { btnShuf.disabled = false; labelShuf.textContent = `Sortear fila (${waiting})`; }
+        else if (auto > 0) { btnShuf.disabled = false; labelShuf.textContent = `Reembaralhar (${auto})`; }
+        else if (waiting > 0 && empty === 0) { btnShuf.disabled = true; labelShuf.textContent = 'Escala cheia'; }
+        else { btnShuf.disabled = true; labelShuf.textContent = 'Sortear horários'; }
+
+        document.getElementById('btn-load-sample').classList.toggle('hidden', state.people.length > 0);
+
+        renderSlotSelect();
+        renderSchedule();
+        renderPeople();
+      }
+
+      function renderSlotSelect() {
+        const sel = document.getElementById('input-slot');
+        const prev = sel.value;
+        const opts = ['<option value="">Sem horário (vai para sorteio)</option>'];
+        state.slots.forEach(s => {
+          const count = getSlotPeople(s.id).length;
+          const full = count >= s.capacity;
+          opts.push(`<option value="${s.id}" ${full ? 'disabled' : ''}>${s.start}–${s.end} · ${roleLabel(s.capacity)} (${count}/${s.capacity})${full ? ' cheia' : ''}</option>`);
+        });
+        sel.innerHTML = opts.join('');
+        sel.value = (prev && Array.from(sel.options).some(o => o.value === prev && !o.disabled)) ? prev : '';
+      }
+
+      function renderSchedule() {
+        const container = document.getElementById('view-escala');
+        const html = state.slots.map(s => {
+          const list = getSlotPeople(s.id);
+          const isFull = list.length >= s.capacity;
+          const rows = [];
+          for (let i = 0; i < s.capacity; i++) {
+            const p = list[i];
+            if (p) {
+              const cls = shufflePulse && !p.fixed ? 'animate-shuffle' : '';
+              rows.push(`
+                <button type="button" data-person="${p.id}" class="slot-row ${cls}">
+                  <span class="slot-name truncate">${esc(p.name)}</span>
+                  <span class="pill ${p.fixed ? 'pill-fixed' : 'pill-auto'}">${p.fixed ? ICON_LOCK + ' Fixa' : ICON_DICE + ' Sorteada'}</span>
+                </button>
+              `);
+            } else {
+              rows.push(`
+                <button type="button" data-empty-slot="${s.id}" class="slot-empty no-print">
+                  ${ICON_PLUS} <span>Vaga aberta</span>
+                </button>
+              `);
+            }
+          }
+          return `
+            <article class="card ${s.peak ? 'peak' : ''}">
+              <div class="card-head">
+                <div class="slot-time-wrap">
+                  <span class="slot-time tabular">${s.start} – ${s.end}</span>
+                  ${s.peak ? '<span class="pill pill-peak">Pico</span>' : ''}
+                </div>
+                <div class="slot-meta">
+                  <span class="slot-count tabular ${isFull ? 'full' : ''}">${list.length}/${s.capacity}</span>
+                  <button type="button" data-slot-config="${s.id}" class="cap-btn no-print">${roleLabel(s.capacity)}</button>
+                </div>
+              </div>
+              <div class="stack-sm">${rows.join('')}</div>
+            </article>
+          `;
+        });
+
+        const waiting = state.people.filter(p => !p.slotId);
+        if (waiting.length > 0) {
+          html.push(`
+            <article class="card">
+              <div class="card-head" style="margin-bottom:8px">
+                <h2 style="margin:0;font-size:14px;font-weight:700">Sem horário definido</h2>
+                <span class="pill pill-wait tabular">${waiting.length} na fila</span>
+              </div>
+              <div class="wait-chips">
+                ${waiting.map(p => `<button type="button" data-person="${p.id}" class="wait-chip">${esc(p.name)}</button>`).join('')}
+              </div>
+            </article>
+          `);
+        }
+
+        container.innerHTML = html.join('');
+        container.querySelectorAll('[data-person]').forEach(b => b.onclick = () => openPersonSheet(b.dataset.person));
+        container.querySelectorAll('[data-empty-slot]').forEach(b => b.onclick = () => openSlotPickerSheet(b.dataset.emptySlot));
+        container.querySelectorAll('[data-slot-config]').forEach(b => b.onclick = () => openSlotConfigSheet(b.dataset.slotConfig));
+      }
+
+      function renderPeople() {
+        const counts = {
+          todas: state.people.length,
+          fila: state.people.filter(p => !p.slotId).length,
+          fixas: state.people.filter(p => p.slotId && p.fixed).length,
+          sorteadas: state.people.filter(p => p.slotId && !p.fixed).length
+        };
+        const chips = [
+          { id: 'todas', label: 'Todas' },
+          { id: 'fila', label: 'Sem horário' },
+          { id: 'fixas', label: 'Fixas' },
+          { id: 'sorteadas', label: 'Sorteadas' }
+        ];
+        document.getElementById('filter-chips').innerHTML = chips.map(c => `
+          <button type="button" data-filter="${c.id}" class="chip ${activeFilter === c.id ? 'active' : ''}">
+            ${c.label} <span class="tabular">${counts[c.id]}</span>
+          </button>
+        `).join('');
+        document.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => { activeFilter = b.dataset.filter; renderPeople(); });
+
+        let list = state.people.slice();
+        if (activeFilter === 'fila') list = list.filter(p => !p.slotId);
+        if (activeFilter === 'fixas') list = list.filter(p => p.slotId && p.fixed);
+        if (activeFilter === 'sorteadas') list = list.filter(p => p.slotId && !p.fixed);
+
+        const listEl = document.getElementById('people-list');
+        if (list.length === 0) {
+          listEl.innerHTML = `<div class="empty-box">${state.people.length === 0
+            ? 'Nenhuma voluntária adicionada ainda. Adicione uma acima ou cole a lista do WhatsApp.'
+            : 'Nenhuma voluntária neste filtro.'}</div>`;
+          return;
+        }
+
+        const slotOrder = {};
+        state.slots.forEach((s, idx) => slotOrder[s.id] = idx);
+        list.sort((a, b) => {
+          const oa = a.slotId ? slotOrder[a.slotId] : 99;
+          const ob = b.slotId ? slotOrder[b.slotId] : 99;
+          if (oa !== ob) return oa - ob;
+          return a.name.localeCompare(b.name, 'pt-BR');
+        });
+
+        listEl.innerHTML = list.map(p => {
+          const slot = p.slotId ? getSlot(p.slotId) : null;
+          const badge = !slot
+            ? '<span class="pill pill-wait">Fila</span>'
+            : p.fixed
+              ? `<span class="pill pill-fixed">${ICON_LOCK} Fixa</span>`
+              : `<span class="pill pill-auto">${ICON_DICE} Sorteada</span>`;
+          return `
+            <button type="button" data-person-row="${p.id}" class="person-row">
+              <div style="min-width:0">
+                <div class="person-name truncate">${esc(p.name)}</div>
+                <div class="person-sub tabular">${slot ? slot.start + '–' + slot.end : 'Sem horário'}</div>
+              </div>
+              ${badge}
+            </button>
+          `;
+        }).join('');
+        listEl.querySelectorAll('[data-person-row]').forEach(b => b.onclick = () => openPersonSheet(b.dataset.personRow));
+      }
+
+      // ---- Sheets ----
+      function openSheet(title, html) {
+        document.getElementById('sheet-title').textContent = title;
+        document.getElementById('sheet-content').innerHTML = html;
+        document.getElementById('sheet-backdrop').classList.remove('hidden');
+      }
+      function closeSheet() { document.getElementById('sheet-backdrop').classList.add('hidden'); }
+
+      function openSlotPickerSheet(slotId) {
+        const slot = getSlot(slotId);
+        if (!slot) return;
+        const waiting = state.people.filter(p => !p.slotId);
+        openSheet(`Vaga · ${slot.start} – ${slot.end}`, `
+          <form id="sheet-new-form" class="stack-sm" autocomplete="off">
+            <label class="hint" style="font-weight:600">Adicionar nome novo (já fica fixo neste horário)</label>
+            <div class="row">
+              <input id="sheet-new-name" class="input" type="text" placeholder="Nome da voluntária..." maxlength="60" />
+              <button type="submit" class="btn btn-primary" style="flex-shrink:0">Fixar</button>
+            </div>
+          </form>
+          <div class="divider-top stack-sm">
+            <div class="spread">
+              <span class="hint" style="font-weight:600">Ou escolher da fila (sem horário)</span>
+              <span class="hint tabular">${waiting.length}</span>
+            </div>
+            ${waiting.length === 0
+              ? '<p class="hint" style="padding:8px 0">Ninguém na fila no momento.</p>'
+              : waiting.map(p => `
+                <button type="button" data-pick="${p.id}" class="move-btn">
+                  <span class="truncate" style="font-weight:500">${esc(p.name)}</span>
+                  <span style="font-size:12px;font-weight:600;color:var(--link);flex-shrink:0">Fixar aqui</span>
+                </button>
+              `).join('')}
+          </div>
+        `);
+        document.getElementById('sheet-new-form').onsubmit = function (e) {
+          e.preventDefault();
+          const name = document.getElementById('sheet-new-name').value.trim();
+          if (!name) return;
+          const dup = state.people.find(x => normName(x.name) === normName(name));
+          if (dup) showToast(`"${dup.name}" já está na lista`);
+          const res = addPerson(name, slotId, true);
+          if (res.ok) { closeSheet(); showToast(`${res.person.name} fixada às ${slot.start}`); }
+          else showToast(res.reason);
+        };
+        document.querySelectorAll('[data-pick]').forEach(b => {
+          b.onclick = () => { assignToSlot(b.dataset.pick, slotId, true); closeSheet(); showToast(`Fixada em ${slot.start} – ${slot.end}`); };
+        });
+      }
+
+      function openPersonSheet(personId) {
+        const p = state.people.find(x => x.id === personId);
+        if (!p) return;
+        const currentSlot = p.slotId ? getSlot(p.slotId) : null;
+
+        const moveBtns = state.slots.map(s => {
+          const ppl = getSlotPeople(s.id);
+          const isCur = p.slotId === s.id;
+          const full = ppl.length >= s.capacity && !isCur;
+          return `
+            <div>
+              <button type="button" data-move="${s.id}" ${isCur ? 'disabled' : ''} class="move-btn ${isCur ? 'current' : full ? 'full' : ''}">
+                <span class="tabular">${s.start} – ${s.end} · ${roleLabel(s.capacity)}</span>
+                <span class="hint tabular">${isCur ? 'Atual' : full ? 'Cheia' : `${ppl.length}/${s.capacity}`}</span>
+              </button>
+              ${full ? `<div class="swap-wrap">${ppl.map(o => `<button type="button" data-swap="${o.id}" class="swap-chip">Trocar com ${esc(o.name)}</button>`).join('')}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+
+        openSheet(currentSlot ? `${p.name} · ${currentSlot.start}` : p.name, `
+          <form id="edit-name-form" class="row" autocomplete="off">
+            <input id="edit-name-input" class="input" type="text" value="${esc(p.name)}" maxlength="60" />
+            <button type="submit" class="btn btn-soft" style="flex-shrink:0">Salvar</button>
+          </form>
+          ${currentSlot ? `
+            <div class="row">
+              <button id="btn-toggle-fix" type="button" class="btn btn-secondary btn-flex">
+                ${p.fixed ? `${ICON_DICE} Liberar p/ sorteio` : `${ICON_LOCK} Fixar horário`}
+              </button>
+              <button id="btn-unassign" type="button" class="btn btn-soft" style="flex-shrink:0">Tirar da vaga</button>
+            </div>
+          ` : '<p class="hint">Atualmente na fila (será sorteada) ou escolha um horário abaixo para fixar:</p>'}
+          <div class="divider-top stack-sm">
+            <span class="hint" style="font-weight:600">${currentSlot ? 'Mover para outro horário (ou trocar de lugar)' : 'Fixar em um horário específico'}</span>
+            ${moveBtns}
+          </div>
+          <div class="divider-top">
+            <button id="btn-delete-person" type="button" class="btn btn-danger btn-block">Remover da lista</button>
+          </div>
+        `);
+
+        document.getElementById('edit-name-form').onsubmit = function (e) {
+          e.preventDefault();
+          const newName = document.getElementById('edit-name-input').value.trim().replace(/\s+/g, ' ');
+          if (!newName) return;
+          p.name = newName; saveState(); render(); closeSheet(); showToast('Nome atualizado');
+        };
+        const fixBtn = document.getElementById('btn-toggle-fix');
+        if (fixBtn) fixBtn.onclick = () => {
+          p.fixed = !p.fixed; saveState(); render(); closeSheet();
+          showToast(p.fixed ? 'Horário fixado (não muda no sorteio)' : 'Liberada para o sorteio');
+        };
+        const unBtn = document.getElementById('btn-unassign');
+        if (unBtn) unBtn.onclick = () => { assignToSlot(p.id, null, false); closeSheet(); showToast(`${p.name} voltou para a fila`); };
+        document.querySelectorAll('[data-move]').forEach(b => b.onclick = () => {
+          const slot = getSlot(b.dataset.move);
+          if (!slot || getSlotPeople(slot.id).length >= slot.capacity) return;
+          assignToSlot(p.id, slot.id, true); closeSheet(); showToast(`${p.name} fixada em ${slot.start}–${slot.end}`);
+        });
+        document.querySelectorAll('[data-swap]').forEach(b => b.onclick = () => { swapPeople(p.id, b.dataset.swap); closeSheet(); });
+        document.getElementById('btn-delete-person').onclick = () => {
+          snapshotForUndo();
+          const removed = p.name;
+          state.people = state.people.filter(x => x.id !== p.id);
+          saveState(); render(); closeSheet(); showToast(`${removed} removida`, 'Desfazer', undoLast);
+        };
+      }
+
+      function openSlotConfigSheet(slotId) {
+        const s = getSlot(slotId);
+        if (!s) return;
+        const count = getSlotPeople(s.id).length;
+        openSheet(`Turno · ${s.start} – ${s.end}`, `
+          <p class="hint">Quantas mulheres neste horário?</p>
+          <div class="grid-3">
+            ${[2, 3, 4].map(n => `
+              <button type="button" data-cap="${n}" class="btn ${s.capacity === n ? 'btn-primary' : 'btn-secondary'}">
+                ${roleLabel(n)} (${n})
+              </button>
+            `).join('')}
+          </div>
+          ${count > 0 ? `<p class="hint">Se reduzir abaixo de ${count}, as últimas serão movidas para a fila (sem apagar nomes).</p>` : ''}
+        `);
+        document.querySelectorAll('[data-cap]').forEach(b => b.onclick = () => {
+          const newCap = Number(b.dataset.cap);
+          s.capacity = newCap;
+          const ppl = getSlotPeople(s.id).sort((a, b2) => (b2.fixed ? 1 : 0) - (a.fixed ? 1 : 0));
+          if (ppl.length > newCap) ppl.slice(newCap).forEach(extra => { extra.slotId = null; extra.fixed = false; });
+          saveState(); render(); closeSheet(); showToast(`${s.start}–${s.end} ajustado para ${roleLabel(newCap)}`);
+        });
+      }
+
+      function openMenuSheet() {
+        const autoCount = state.people.filter(p => p.slotId && !p.fixed).length;
+        openSheet('Opções', `
+          <div class="stack-sm">
+            <button id="m-export-img" type="button" class="btn btn-secondary btn-left">Exportar imagem bonita (PNG)</button>
+            <button id="m-preview" type="button" class="btn btn-secondary btn-left">Ver texto formatado p/ WhatsApp</button>
+            <button id="m-reshuffle" type="button" ${state.people.filter(p => !p.fixed).length === 0 ? 'disabled' : ''} class="btn btn-secondary btn-left">Reembaralhar todas as não-fixas</button>
+            <button id="m-clear-auto" type="button" ${autoCount === 0 ? 'disabled' : ''} class="btn btn-secondary btn-left">Limpar sorteio (manter fixas)</button>
+            <button id="m-print" type="button" class="btn btn-secondary btn-left">Imprimir / Salvar PDF</button>
+            <button id="m-reset-all" type="button" class="btn btn-danger btn-left">Apagar tudo e recomeçar</button>
+          </div>
+          <div id="m-confirm-reset" class="divider-top stack-sm hidden">
+            <p class="hint">Tem certeza? Todos os nomes salvos neste celular serão apagados.</p>
+            <div class="row">
+              <button id="m-cancel-reset" type="button" class="btn btn-soft btn-flex">Cancelar</button>
+              <button id="m-do-reset" type="button" class="btn btn-danger btn-flex">Apagar</button>
+            </div>
+          </div>
+        `);
+        document.getElementById('m-export-img').onclick = () => openExportSheet('imagem');
+        document.getElementById('m-preview').onclick = () => openExportSheet('texto');
+        document.getElementById('m-reshuffle').onclick = () => { closeSheet(); runShuffle('reshuffle'); };
+        document.getElementById('m-clear-auto').onclick = () => { closeSheet(); clearAutoAssignments(); };
+        document.getElementById('m-print').onclick = () => { closeSheet(); setTimeout(() => window.print(), 150); };
+        document.getElementById('m-reset-all').onclick = () => document.getElementById('m-confirm-reset').classList.remove('hidden');
+        document.getElementById('m-cancel-reset').onclick = () => document.getElementById('m-confirm-reset').classList.add('hidden');
+        document.getElementById('m-do-reset').onclick = () => {
+          snapshotForUndo(); state = createDefaultState(); saveState(); render(); closeSheet();
+          showToast('Lista zerada', 'Desfazer', undoLast);
+        };
+      }
+
+      function openExportSheet(initialTab) {
+        let tab = initialTab || 'imagem';
+        const text = buildScheduleText();
+        const canvas = renderScheduleCanvas();
+        const dataUrl = canvas.toDataURL('image/png');
+        const filename = 'escala-banheiro-09-01-27.png';
+
+        openSheet('Exportar para WhatsApp', `
+          <div class="tabs" style="margin-top:0">
+            <button id="exp-tab-img" type="button" class="tab-btn">Imagem (PNG)</button>
+            <button id="exp-tab-txt" type="button" class="tab-btn">Texto WhatsApp</button>
+          </div>
+
+          <div id="exp-panel-img" class="stack-md">
+            <div class="img-frame">
+              <img src="${dataUrl}" alt="Prévia da escala do banheiro feminino" />
+            </div>
+            <p class="hint" style="text-align:center">Toque abaixo para enviar ao WhatsApp ou baixar — também pode segurar o dedo na imagem para salvar.</p>
+            <div class="row">
+              <button id="btn-share-img" type="button" class="btn btn-primary btn-flex">Enviar / Compartilhar</button>
+              <button id="btn-download-img" type="button" class="btn btn-secondary" style="flex-shrink:0">Baixar PNG</button>
+            </div>
+          </div>
+
+          <div id="exp-panel-txt" class="stack-md hidden">
+            <textarea id="preview-ta" class="textarea mono" readonly rows="13"></textarea>
+            <button id="btn-preview-copy" type="button" class="btn btn-primary btn-block">Copiar texto para WhatsApp</button>
+          </div>
+        `);
+
+        document.getElementById('preview-ta').value = text;
+
+        function syncTab() {
+          const isImg = tab === 'imagem';
+          document.getElementById('exp-tab-img').classList.toggle('active', isImg);
+          document.getElementById('exp-tab-txt').classList.toggle('active', !isImg);
+          document.getElementById('exp-panel-img').classList.toggle('hidden', !isImg);
+          document.getElementById('exp-panel-txt').classList.toggle('hidden', isImg);
+        }
+        syncTab();
+        document.getElementById('exp-tab-img').onclick = () => { tab = 'imagem'; syncTab(); };
+        document.getElementById('exp-tab-txt').onclick = () => { tab = 'texto'; syncTab(); };
+
+        function downloadImage() {
+          const a = document.createElement('a');
+          a.href = dataUrl;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast('Imagem PNG salva!');
+        }
+
+        document.getElementById('btn-download-img').onclick = downloadImage;
+        document.getElementById('btn-share-img').onclick = () => {
+          canvas.toBlob(blob => {
+            if (!blob) { downloadImage(); return; }
+            const file = new File([blob], filename, { type: 'image/png' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              navigator.share({
+                files: [file],
+                title: 'Escala — Banheiro Feminino (09/01/27)',
+                text: 'Escala do banheiro feminino para a assembleia de 09/01/27.'
+              }).catch(() => {});
+            } else {
+              downloadImage();
+              showToast('PNG baixado — anexe no WhatsApp!');
+            }
+          }, 'image/png');
+        };
+        document.getElementById('btn-preview-copy').onclick = () => copyText(text, 'Escala copiada para o WhatsApp!');
+      }
+
+      // ---- Listeners ----
+      document.getElementById('tab-escala').onclick = () => { activeTab = 'escala'; render(); };
+      document.getElementById('tab-lista').onclick = () => { activeTab = 'lista'; render(); };
+      document.getElementById('btn-menu').onclick = openMenuSheet;
+      document.getElementById('btn-shuffle').onclick = () => runShuffle();
+      document.getElementById('btn-export').onclick = () => openExportSheet('imagem');
+      document.getElementById('sheet-close').onclick = closeSheet;
+      document.getElementById('sheet-backdrop').onclick = (e) => { if (e.target.id === 'sheet-backdrop') closeSheet(); };
+
+      document.getElementById('form-add').onsubmit = function (e) {
+        e.preventDefault();
+        const inp = document.getElementById('input-name');
+        const slotId = document.getElementById('input-slot').value || null;
+        const name = inp.value.trim();
+        if (!name) { inp.focus(); return; }
+        const dup = state.people.find(x => normName(x.name) === normName(name));
+        const res = addPerson(name, slotId, Boolean(slotId));
+        if (res.ok) {
+          inp.value = '';
+          inp.focus();
+          if (dup) showToast(`Adicionada (já existia "${dup.name}")`);
+          else if (slotId) { const s = getSlot(slotId); showToast(`${res.person.name} fixada em ${s.start}–${s.end}`); }
+          else showToast(`${res.person.name} entrou na fila`);
+        } else {
+          showToast(res.reason);
+        }
+      };
+
+      document.getElementById('btn-toggle-bulk').onclick = () => {
+        document.getElementById('bulk-panel').classList.toggle('hidden');
+      };
+
+      document.getElementById('btn-add-bulk').onclick = () => {
+        const ta = document.getElementById('input-bulk');
+        const names = parseBulkNames(ta.value);
+        if (names.length === 0) { showToast('Cole pelo menos um nome'); return; }
+        let added = 0, skipped = 0;
+        const existing = new Set(state.people.map(p => normName(p.name)));
+        names.forEach(n => {
+          const key = normName(n);
+          if (existing.has(key)) { skipped++; return; }
+          existing.add(key);
+          state.people.push({ id: uid(), name: n, slotId: null, fixed: false });
+          added++;
+        });
+        ta.value = '';
+        document.getElementById('bulk-panel').classList.add('hidden');
+        saveState(); render();
+        showToast(skipped > 0 ? `${added} adicionada(s) · ${skipped} repetida(s) ignorada(s)` : `${added} nome(s) adicionado(s) na fila`);
+      };
+
+      document.getElementById('btn-load-sample').onclick = () => {
+        snapshotForUndo();
+        SAMPLE_NAMES.forEach(n => state.people.push({ id: uid(), name: n, slotId: null, fixed: false }));
+        saveState(); render();
+        showToast('20 nomes de exemplo carregados', 'Desfazer', undoLast);
+      };
+
+      render();
+    })();
+  </script>
+</body>
+</html>
