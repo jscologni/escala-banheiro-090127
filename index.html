@@ -33,9 +33,7 @@
       --accent-ink: #F3EFE6;
       --accent-tint: #E2E6EC;
       --gold: #B8904A;
-      --peak-bg: #EFE2C2;
-      --peak-rule: #C8AD73;
-      --peak-ink: #7C5D24;
+      --gold-ink: #7C5D24;
       --ok-ink: #1D6342;
       --ok-tint: #E1EFE8;
       --danger: #9B2C2C;
@@ -64,9 +62,7 @@
         --accent-ink: #142844;
         --accent-tint: rgba(184, 144, 74, 0.16);
         --gold: #B8904A;
-        --peak-bg: rgba(184, 144, 74, 0.17);
-        --peak-rule: rgba(184, 144, 74, 0.5);
-        --peak-ink: #E2BE79;
+        --gold-ink: #E2BE79;
         --ok-ink: #7CD1A4;
         --ok-tint: rgba(124, 209, 164, 0.14);
         --danger: #F08A8A;
@@ -239,7 +235,7 @@
       border-bottom: 2px solid var(--rule-strong);
     }
     .summary-strip strong { color: var(--ink); font-weight: 600; }
-    .summary-warn { color: var(--peak-ink); font-weight: 600; }
+    .summary-warn { color: var(--gold-ink); font-weight: 600; }
     .summary-ok { color: var(--ok-ink); font-weight: 600; }
 
     /* Signature Move: Swiss Timetable Schedule */
@@ -257,13 +253,8 @@
       background: var(--bg);
     }
 
-    .band:nth-child(even):not(.peak) {
+    .band:nth-child(even) {
       background: var(--band-alt);
-    }
-
-    .band.peak {
-      background: var(--peak-bg);
-      border-bottom-color: var(--peak-rule);
     }
 
     .band-time {
@@ -274,9 +265,12 @@
       border-right: 1px solid var(--rule);
     }
 
-    .band.peak .band-time {
-      border-right-color: var(--peak-rule);
+    .time-range {
+      display: flex;
+      flex-direction: column;
     }
+
+    .time-sep { display: none; }
 
     .time-start {
       font-family: var(--font-mono);
@@ -307,10 +301,6 @@
       display: inline-flex;
       align-items: center;
     }
-    .band.peak .cap-trigger {
-      color: var(--peak-ink);
-      text-decoration-color: var(--peak-rule);
-    }
 
     .band-names {
       display: flex;
@@ -337,14 +327,7 @@
     .empty-row + .empty-row {
       border-top: 1px dashed var(--rule);
     }
-    .band.peak .name-row + .name-row,
-    .band.peak .name-row + .empty-row,
-    .band.peak .empty-row + .name-row,
-    .band.peak .empty-row + .empty-row {
-      border-top-color: var(--peak-rule);
-    }
     .name-row:hover, .name-row:active { background: rgba(20, 40, 68, 0.05); }
-    .band.peak .name-row:hover, .band.peak .name-row:active { background: rgba(124, 93, 36, 0.1); }
 
     .name-text {
       font-size: 15px;
@@ -360,7 +343,7 @@
       flex-shrink: 0;
       color: var(--muted);
     }
-    .mark-lock { color: var(--peak-ink); display: inline-flex; }
+    .mark-lock { color: var(--gold-ink); display: inline-flex; }
     .mark-ok {
       display: inline-flex;
       align-items: center;
@@ -536,7 +519,7 @@
     .st-ok { color: var(--ok-ink); }
     .st-sent { color: var(--muted); }
     .st-fixed { color: var(--accent); }
-    .st-wait { color: var(--peak-ink); }
+    .st-wait { color: var(--gold-ink); }
     .st-auto { color: var(--muted); font-weight: 500; }
 
     .empty-note {
@@ -787,11 +770,209 @@
     }
     .animate-shuffle { animation: slotFlash 0.28s ease-out both; }
 
+    .print-only { display: none; }
+
+    @page {
+      size: A4 portrait;
+      margin: 14mm 16mm;
+    }
+
     @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      html, body {
+        background: #FFFFFF !important;
+        color: #142844 !important;
+        min-height: auto !important;
+        display: block !important;
+        font-size: 11pt !important;
+      }
       .no-print { display: none !important; }
-      body { background: #fff !important; color: #000 !important; }
-      .masthead { position: static; }
-      .band.peak { margin-left: 0; margin-right: 0; padding-left: 10px; padding-right: 10px; }
+      .print-only { display: block !important; }
+      .container {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      /* Cabeçalho editorial A4 */
+      .masthead {
+        position: static !important;
+        background: #FFFFFF !important;
+        border-bottom: none !important;
+        padding: 0 !important;
+      }
+      .masthead-top {
+        padding: 0 0 10pt 0 !important;
+        border-bottom: 2.25pt solid #142844 !important;
+        align-items: flex-end !important;
+      }
+      .app-title {
+        font-size: 24pt !important;
+        line-height: 1.1 !important;
+        color: #142844 !important;
+      }
+      .app-meta { display: none !important; }
+      .print-date {
+        display: flex !important;
+        flex-direction: column;
+        align-items: flex-end;
+        flex-shrink: 0;
+      }
+      .print-date-main {
+        font-family: var(--font-mono);
+        font-size: 14pt;
+        font-weight: 700;
+        color: #142844;
+      }
+      .print-date-sub {
+        font-family: var(--font-mono);
+        font-size: 10pt;
+        color: #7C5D24;
+        margin-top: 2pt;
+      }
+      .print-subtitle {
+        display: block !important;
+        margin: 4pt 0 0;
+        font-size: 10.5pt;
+        color: #4C586A;
+      }
+
+      /* Força exibição da escala mesmo se imprimir estando em Voluntárias */
+      main.container {
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      #summary-sub { display: none !important; }
+      #view-lista { display: none !important; }
+      #view-escala { display: flex !important; flex-direction: column; }
+
+      /* Blocos de horário proporcionais para caber em 1 folha A4 */
+      .band {
+        margin: 0 !important;
+        padding: 11.5pt 12pt !important;
+        grid-template-columns: 44mm minmax(0, 1fr) !important;
+        align-items: stretch !important;
+        border-bottom: 1.2pt solid #B9B2A2 !important;
+        background: #FFFFFF !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .band:last-of-type {
+        border-bottom: none !important;
+      }
+      .band:nth-child(even) {
+        background: #F3EFE6 !important;
+      }
+      .band-time {
+        justify-content: center !important;
+        padding-right: 10pt !important;
+        border-right: 1pt solid #C9C1B0 !important;
+      }
+      .time-range {
+        flex-direction: row !important;
+        align-items: baseline;
+        gap: 4pt;
+        white-space: nowrap;
+      }
+      .time-sep {
+        display: inline !important;
+        font-family: var(--font-mono);
+        font-size: 11.5pt;
+        font-weight: 600;
+        color: #4C586A;
+      }
+      .time-start, .time-end {
+        font-size: 11.5pt !important;
+        font-weight: 700 !important;
+        color: #142844 !important;
+        margin: 0 !important;
+      }
+      .cap-trigger {
+        margin-top: 3pt !important;
+        font-size: 8pt !important;
+        text-decoration: none !important;
+        color: #4C586A !important;
+        min-height: auto !important;
+      }
+      .band-names { padding-left: 12pt !important; }
+      .name-row, .empty-row {
+        min-height: auto !important;
+        padding: 2.5pt 0 !important;
+        border-top: none !important;
+        background: transparent !important;
+      }
+      .name-text {
+        font-size: 11.5pt !important;
+        font-weight: 600 !important;
+        color: #142844 !important;
+        display: inline-flex;
+        align-items: center;
+        gap: 6pt;
+      }
+      .name-text::before {
+        content: "";
+        width: 4pt;
+        height: 4pt;
+        border-radius: 50%;
+        background: #142844;
+        flex-shrink: 0;
+      }
+      .empty-row {
+        display: flex !important;
+        color: #6B7482 !important;
+        font-size: 10.5pt !important;
+        font-style: italic;
+      }
+      .empty-row svg { display: none !important; }
+      .empty-row::before {
+        content: "—";
+        color: #9BA3AE;
+        margin-right: 4pt;
+        font-style: normal;
+      }
+      .row-marks { display: none !important; }
+
+      .waiting-block {
+        margin-top: 12pt !important;
+        padding-top: 8pt !important;
+        border-top: 1.5pt solid #142844 !important;
+        break-inside: avoid;
+      }
+      .wait-item {
+        background: transparent !important;
+        padding: 2pt 10pt 2pt 0 !important;
+        min-height: auto !important;
+        font-size: 10.5pt !important;
+        color: #142844 !important;
+      }
+
+      .print-footer {
+        display: flex !important;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12pt;
+        margin-top: 0;
+        padding-top: 10pt;
+        border-top: 1.75pt solid #142844;
+        font-size: 9.5pt;
+        color: #142844;
+        break-inside: avoid;
+      }
+      .print-footer-sub {
+        color: #4C586A;
+        font-size: 8.5pt;
+        margin-top: 2pt;
+      }
+      .print-footer-count {
+        font-family: var(--font-mono);
+        font-size: 9.5pt;
+        color: #4C586A;
+        white-space: nowrap;
+      }
     }
   </style>
 </head>
@@ -807,6 +988,11 @@
             <span class="meta-sep">/</span>
             <span>12:00 às 16:30</span>
           </p>
+          <p class="print-only print-subtitle">Escala de voluntárias · Turnos de 30 min</p>
+        </div>
+        <div class="print-only print-date">
+          <span class="print-date-main">09/01/27</span>
+          <span class="print-date-sub">12:00 – 16:30</span>
         </div>
         <button id="btn-menu" type="button" aria-label="Opções" class="menu-btn no-print">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -833,6 +1019,14 @@
     <div id="summary-sub" class="summary-strip"></div>
 
     <section id="view-escala" class="timetable" aria-label="Escala por horário"></section>
+
+    <div id="print-footer" class="print-only print-footer">
+      <div>
+        <div><strong>Qualquer imprevisto ou troca, avise o Jonas.</strong></div>
+        <div class="print-footer-sub">Obrigado pela disposição.</div>
+      </div>
+      <span id="print-footer-count" class="print-footer-count">0/20 vagas</span>
+    </div>
 
     <section id="view-lista" class="hidden" aria-label="Lista de voluntárias">
       <div class="form-section">
@@ -914,15 +1108,15 @@
       const STORAGE_KEY = 'assembleia_banheiro_090127_v1';
 
       const DEFAULT_SLOTS = [
-        { id: 's1', start: '12:00', end: '12:30', capacity: 2, peak: false },
-        { id: 's2', start: '12:30', end: '13:00', capacity: 3, peak: true },
-        { id: 's3', start: '13:00', end: '13:30', capacity: 3, peak: true },
-        { id: 's4', start: '13:30', end: '14:00', capacity: 2, peak: false },
-        { id: 's5', start: '14:00', end: '14:30', capacity: 2, peak: false },
-        { id: 's6', start: '14:30', end: '15:00', capacity: 2, peak: false },
-        { id: 's7', start: '15:00', end: '15:30', capacity: 2, peak: false },
-        { id: 's8', start: '15:30', end: '16:00', capacity: 2, peak: false },
-        { id: 's9', start: '16:00', end: '16:30', capacity: 2, peak: false }
+        { id: 's1', start: '12:00', end: '12:30', capacity: 2 },
+        { id: 's2', start: '12:30', end: '13:00', capacity: 3 },
+        { id: 's3', start: '13:00', end: '13:30', capacity: 3 },
+        { id: 's4', start: '13:30', end: '14:00', capacity: 2 },
+        { id: 's5', start: '14:00', end: '14:30', capacity: 2 },
+        { id: 's6', start: '14:30', end: '15:00', capacity: 2 },
+        { id: 's7', start: '15:00', end: '15:30', capacity: 2 },
+        { id: 's8', start: '15:30', end: '16:00', capacity: 2 },
+        { id: 's9', start: '16:00', end: '16:30', capacity: 2 }
       ];
 
       const SAMPLE_NAMES = [
@@ -1221,8 +1415,7 @@
         state.slots.forEach(s => {
           const list = getSlotPeople(s.id);
           const role = roleLabel(s.capacity);
-          const peakTag = s.peak ? ' · pico' : '';
-          lines.push(`*${s.start} – ${s.end}*  (${role}${peakTag})`);
+          lines.push(`*${s.start} – ${s.end}*  (${role})`);
           for (let i = 0; i < s.capacity; i++) {
             const p = list[i];
             lines.push(p ? `  – ${p.name}` : '  – _vaga aberta_');
@@ -1248,7 +1441,7 @@
         return out.trimEnd() + '…';
       }
 
-      // ---- Export: Swiss editorial timetable PNG (clear shift blocks, high scannability) ----
+      // ---- Export: Swiss editorial timetable PNG (clear shift blocks, uniform treatment) ----
       function renderScheduleCanvas() {
         const W = 1080;
         const margin = 72;
@@ -1307,27 +1500,23 @@
         ctx.fillStyle = '#B8904A';
         ctx.fillRect(margin, y - 24, 116, 3);
 
-        // Timetable bands with clear alternating backgrounds & vertical column rule
+        // Timetable bands with uniform alternating backgrounds & vertical column rule
         const divX = margin + 276;
         const nameX = divX + 34;
         const maxNameW = W - margin - nameX;
 
         state.slots.forEach((s, idx) => {
           const bh = bandHeights[idx];
-          const isPeak = Boolean(s.peak);
-          const isAlt = !isPeak && idx % 2 === 1;
+          const isAlt = idx % 2 === 1;
           const list = getSlotPeople(s.id);
 
-          if (isPeak) {
-            ctx.fillStyle = '#EFE2C2';
-            ctx.fillRect(0, y, W, bh);
-          } else if (isAlt) {
+          if (isAlt) {
             ctx.fillStyle = '#E9E3D5';
             ctx.fillRect(0, y, W, bh);
           }
 
           // Vertical divider separating time from names
-          ctx.fillStyle = isPeak ? '#C8AD73' : '#C9C1B0';
+          ctx.fillStyle = '#C9C1B0';
           ctx.fillRect(divX, y + 24, 1.5, bh - 48);
 
           // Time column (left)
@@ -1338,22 +1527,18 @@
           ctx.font = `700 31px ${mono}`;
           ctx.fillText(`${s.start} – ${s.end}`, margin, midY - 16);
 
-          ctx.fillStyle = isPeak ? '#7C5D24' : '#4C586A';
+          ctx.fillStyle = '#4C586A';
           ctx.font = `600 18px ${sans}`;
-          const metaLabel = isPeak
-            ? `${roleLabel(s.capacity).toUpperCase()} · PICO`
-            : roleLabel(s.capacity).toUpperCase();
-          ctx.fillText(metaLabel, margin, midY + 20);
+          ctx.fillText(roleLabel(s.capacity).toUpperCase(), margin, midY + 20);
 
           // Names column (right) — tightly grouped inside each shift
           const startY = y + (bh - s.capacity * lineH) / 2 + lineH / 2;
           for (let i = 0; i < s.capacity; i++) {
             const p = list[i];
             const ny = startY + i * lineH;
-            // Subtle dot anchor linking each name to the block
             ctx.beginPath();
             ctx.arc(nameX + 5, ny, 4, 0, Math.PI * 2);
-            ctx.fillStyle = p ? (isPeak ? '#B8904A' : '#142844') : '#A8A39A';
+            ctx.fillStyle = p ? '#142844' : '#A8A39A';
             ctx.fill();
 
             if (p) {
@@ -1369,7 +1554,7 @@
 
           y += bh;
           // Crisp 2px horizontal rule clearly separating distinct shifts
-          ctx.fillStyle = isPeak ? '#C8AD73' : '#B9B2A2';
+          ctx.fillStyle = '#B9B2A2';
           ctx.fillRect(0, y - 2, W, 2);
         });
 
@@ -1457,6 +1642,8 @@
         const okCount = state.people.filter(p => p.slotId && p.confirmed).length;
 
         document.getElementById('progress-text').innerHTML = `<strong>${assigned}</strong>/${cap}`;
+        const pfc = document.getElementById('print-footer-count');
+        if (pfc) pfc.textContent = `${assigned}/${cap} vagas`;
 
         const sub = [];
         if (fixed > 0) sub.push(`<span><strong>${fixed}</strong> fixa${fixed > 1 ? 's' : ''}</span>`);
@@ -1525,19 +1712,21 @@
               `);
             } else {
               rows.push(`
-                <button type="button" data-empty-slot="${s.id}" class="empty-row no-print">
+                <button type="button" data-empty-slot="${s.id}" class="empty-row">
                   ${ICON_PLUS} <span>Livre</span>
                 </button>
               `);
             }
           }
-          const capText = s.peak ? `${roleLabel(s.capacity)} · Pico` : roleLabel(s.capacity);
           return `
-            <article class="band ${s.peak ? 'peak' : ''}">
+            <article class="band">
               <div class="band-time">
-                <span class="time-start">${s.start}</span>
-                <span class="time-end">${s.end}</span>
-                <button type="button" data-slot-config="${s.id}" class="cap-trigger no-print">${capText}</button>
+                <div class="time-range">
+                  <span class="time-start">${s.start}</span>
+                  <span class="time-sep">–</span>
+                  <span class="time-end">${s.end}</span>
+                </div>
+                <button type="button" data-slot-config="${s.id}" class="cap-trigger">${roleLabel(s.capacity)}</button>
               </div>
               <div class="band-names">${rows.join('')}</div>
             </article>
@@ -1550,7 +1739,7 @@
             <section class="waiting-block">
               <div class="waiting-head">
                 <h2>Sem horário</h2>
-                <span class="mono" style="font-size:12px;color:var(--peak-ink)">${waiting.length} na fila</span>
+                <span class="mono" style="font-size:12px;color:var(--gold-ink)">${waiting.length} na fila</span>
               </div>
               <div class="waiting-list">
                 ${waiting.map(p => `<button type="button" data-person="${p.id}" class="wait-item">${esc(p.name)}</button>`).join('')}
