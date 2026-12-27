@@ -375,6 +375,37 @@
       background: var(--surface);
     }
 
+    .extra-row {
+      width: 100%;
+      min-height: 36px;
+      padding: 6px 4px 2px;
+      margin-top: 2px;
+      border-top: 1px dashed var(--rule);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      text-align: left;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.12s ease;
+    }
+    .extra-row:hover, .extra-row:active { color: var(--ink); }
+
+    .cap-stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0;
+    }
+    .cap-step-val {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
     .waiting-block {
       margin-top: 24px;
       padding-top: 14px;
@@ -1718,6 +1749,13 @@
               `);
             }
           }
+          if (list.length >= s.capacity) {
+            rows.push(`
+              <button type="button" data-extra-slot="${s.id}" class="extra-row no-print">
+                ${ICON_PLUS} <span>Adicionar extra</span>
+              </button>
+            `);
+          }
           return `
             <article class="band">
               <div class="band-time">
@@ -1750,7 +1788,8 @@
 
         container.innerHTML = html.join('');
         container.querySelectorAll('[data-person]').forEach(b => b.onclick = () => openPersonSheet(b.dataset.person));
-        container.querySelectorAll('[data-empty-slot]').forEach(b => b.onclick = () => openSlotPickerSheet(b.dataset.emptySlot));
+        container.querySelectorAll('[data-empty-slot]').forEach(b => b.onclick = () => openSlotPickerSheet(b.dataset.emptySlot, false));
+        container.querySelectorAll('[data-extra-slot]').forEach(b => b.onclick = () => openSlotPickerSheet(b.dataset.extraSlot, true));
         container.querySelectorAll('[data-slot-config]').forEach(b => b.onclick = () => openSlotConfigSheet(b.dataset.slotConfig));
       }
 
@@ -1832,17 +1871,22 @@
       }
       function closeSheet() { document.getElementById('sheet-backdrop').classList.add('hidden'); }
 
-      function openSlotPickerSheet(slotId) {
+      function openSlotPickerSheet(slotId, isExtra) {
         const slot = getSlot(slotId);
         if (!slot) return;
         const waiting = state.people.filter(p => !p.slotId);
-        openSheet(`${slot.start} – ${slot.end}`, `
+        const title = isExtra ? `${slot.start} – ${slot.end} · Extra` : `${slot.start} – ${slot.end}`;
+        const label = isExtra
+          ? 'Novo nome (abre +1 vaga e fixa neste horário)'
+          : 'Novo nome (fica fixado neste horário)';
+        openSheet(title, `
           <form id="sheet-new-form" class="stack-sm" autocomplete="off">
-            <label class="label-row">Novo nome (fica fixado neste horário)</label>
+            <label class="label-row">${label}</label>
             <div class="row">
               <input id="sheet-new-name" class="input" type="text" placeholder="Nome da voluntária" maxlength="60" />
-              <button type="submit" class="btn btn-primary" style="flex-shrink:0">Fixar</button>
+              <button type="submit" class="btn btn-primary" style="flex-shrink:0">${isExtra ? 'Adicionar' : 'Fixar'}</button>
             </div>
+            <input id="sheet-new-phone" class="input" type="tel" inputmode="tel" placeholder="WhatsApp (opcional)" maxlength="25" />
           </form>
           <div class="section-sep stack-sm">
             <div class="row" style="justify-content:space-between">
@@ -1854,7 +1898,7 @@
               : waiting.map(p => `
                 <button type="button" data-pick="${p.id}" class="move-line">
                   <span class="truncate" style="font-weight:500">${esc(p.name)}</span>
-                  <span style="font-size:12.5px;font-weight:600;color:var(--accent);flex-shrink:0">Fixar</span>
+                  <span style="font-size:12.5px;font-weight:600;color:var(--accent);flex-shrink:0">${isExtra ? 'Colocar extra' : 'Fixar'}</span>
                 </button>
               `).join('')}
           </div>
@@ -1862,15 +1906,27 @@
         document.getElementById('sheet-new-form').onsubmit = function (e) {
           e.preventDefault();
           const name = document.getElementById('sheet-new-name').value.trim();
+          const phone = document.getElementById('sheet-new-phone').value.trim();
           if (!name) return;
           const dup = state.people.find(x => normName(x.name) === normName(name));
-          if (dup) showToast(`"${dup.name}" já está na lista`);
-          const res = addPerson(name, slotId, true, '');
-          if (res.ok) { closeSheet(); showToast(`${res.person.name} fixada às ${slot.start}`); }
-          else showToast(res.reason);
+          if (isExtra) slot.capacity += 1;
+          const res = addPerson(name, slotId, true, phone);
+          if (res.ok) {
+            closeSheet();
+            if (dup) showToast(`"${dup.name}" já estava na lista · adicionada extra às ${slot.start}`);
+            else showToast(`${res.person.name} ${isExtra ? 'adicionada como extra às' : 'fixada às'} ${slot.start}`);
+          } else {
+            if (isExtra) slot.capacity = Math.max(1, slot.capacity - 1);
+            showToast(res.reason);
+          }
         };
         document.querySelectorAll('[data-pick]').forEach(b => {
-          b.onclick = () => { assignToSlot(b.dataset.pick, slotId, true); closeSheet(); showToast(`Fixada em ${slot.start}–${slot.end}`); };
+          b.onclick = () => {
+            if (isExtra) slot.capacity += 1;
+            assignToSlot(b.dataset.pick, slotId, true);
+            closeSheet();
+            showToast(`${isExtra ? 'Vaga extra adicionada em' : 'Fixada em'} ${slot.start}–${slot.end}`);
+          };
         });
       }
 
@@ -1891,7 +1947,10 @@
                 <span class="mono">${s.start} – ${s.end}</span>
                 <span style="font-size:12px;color:var(--muted)">${isCur ? 'Atual' : full ? 'Cheia' : `${ppl.length}/${s.capacity}`}</span>
               </button>
-              ${full ? `<div class="swap-row">${ppl.map(o => `<button type="button" data-swap="${o.id}" class="swap-btn">Trocar com ${esc(o.name)}</button>`).join('')}</div>` : ''}
+              ${full ? `<div class="swap-row">
+                <button type="button" data-move-extra="${s.id}" class="swap-btn" style="font-weight:600;color:var(--accent)">+ Colocar como extra</button>
+                ${ppl.map(o => `<button type="button" data-swap="${o.id}" class="swap-btn">Trocar com ${esc(o.name)}</button>`).join('')}
+              </div>` : ''}
             </div>
           `;
         }).join('');
@@ -1973,6 +2032,14 @@
           if (!slot || getSlotPeople(slot.id).length >= slot.capacity) return;
           assignToSlot(p.id, slot.id, true); closeSheet(); showToast(`${p.name} fixada em ${slot.start}–${slot.end}`);
         });
+        document.querySelectorAll('[data-move-extra]').forEach(b => b.onclick = () => {
+          const slot = getSlot(b.dataset.moveExtra);
+          if (!slot) return;
+          slot.capacity += 1;
+          assignToSlot(p.id, slot.id, true);
+          closeSheet();
+          showToast(`${p.name} adicionada como extra em ${slot.start}–${slot.end}`);
+        });
         document.querySelectorAll('[data-swap]').forEach(b => b.onclick = () => { swapPeople(p.id, b.dataset.swap); closeSheet(); });
         document.getElementById('btn-delete-person').onclick = () => {
           snapshotForUndo();
@@ -1986,24 +2053,47 @@
         const s = getSlot(slotId);
         if (!s) return;
         const count = getSlotPeople(s.id).length;
+
+        function applyCap(newCap) {
+          const clamped = Math.max(1, newCap);
+          s.capacity = clamped;
+          const ppl = getSlotPeople(s.id).sort((a, b2) => (b2.fixed ? 1 : 0) - (a.fixed ? 1 : 0));
+          if (ppl.length > clamped) ppl.slice(clamped).forEach(extra => { extra.slotId = null; extra.fixed = false; });
+          saveState(); render();
+        }
+
         openSheet(`${s.start} – ${s.end}`, `
-          <p class="hint">Vagas neste turno:</p>
-          <div class="grid-3">
-            ${[2, 3, 4].map(n => `
-              <button type="button" data-cap="${n}" class="btn ${s.capacity === n ? 'btn-primary' : 'btn-secondary'}">
-                ${roleLabel(n)}
-              </button>
-            `).join('')}
+          <button id="btn-cfg-add-extra" type="button" class="btn btn-primary btn-block">
+            ${ICON_PLUS} Adicionar voluntária extra
+          </button>
+
+          <div class="section-sep stack-sm">
+            <p class="hint">Ou ajustar o total de vagas neste turno:</p>
+            <div class="grid-3">
+              ${[2, 3, 4].map(n => `
+                <button type="button" data-cap="${n}" class="btn ${s.capacity === n ? 'btn-primary' : 'btn-secondary'}">
+                  ${roleLabel(n)}
+                </button>
+              `).join('')}
+            </div>
+            <div class="cap-stepper">
+              <button id="btn-cap-dec" type="button" class="btn btn-secondary" style="min-width:48px" ${s.capacity <= 1 ? 'disabled' : ''}>−</button>
+              <span class="cap-step-val">${s.capacity} vaga${s.capacity > 1 ? 's' : ''}</span>
+              <button id="btn-cap-inc" type="button" class="btn btn-secondary" style="min-width:48px">+</button>
+            </div>
+            ${count > 0 ? `<p class="hint">Ao reduzir abaixo de ${count}, as últimas voltam para a fila (nomes preservados).</p>` : ''}
           </div>
-          ${count > 0 ? `<p class="hint">Ao reduzir abaixo de ${count}, as últimas voltam para a fila (nomes preservados).</p>` : ''}
         `);
+
+        document.getElementById('btn-cfg-add-extra').onclick = () => openSlotPickerSheet(s.id, true);
         document.querySelectorAll('[data-cap]').forEach(b => b.onclick = () => {
           const newCap = Number(b.dataset.cap);
-          s.capacity = newCap;
-          const ppl = getSlotPeople(s.id).sort((a, b2) => (b2.fixed ? 1 : 0) - (a.fixed ? 1 : 0));
-          if (ppl.length > newCap) ppl.slice(newCap).forEach(extra => { extra.slotId = null; extra.fixed = false; });
-          saveState(); render(); closeSheet(); showToast(`${s.start}–${s.end}: ${roleLabel(newCap)}`);
+          applyCap(newCap);
+          closeSheet();
+          showToast(`${s.start}–${s.end}: ${roleLabel(newCap)}`);
         });
+        document.getElementById('btn-cap-dec').onclick = () => { applyCap(s.capacity - 1); openSlotConfigSheet(s.id); };
+        document.getElementById('btn-cap-inc').onclick = () => { applyCap(s.capacity + 1); openSlotConfigSheet(s.id); };
       }
 
       function openMenuSheet() {
